@@ -1,0 +1,32 @@
+{
+  "name": "web",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test tests/*.mjs",
+    "build": "tsc --noEmit && vite build",
+    "dev": "vite"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "5.2.5",
+    "@fontsource-variable/bricolage-grotesque": "5.2.5",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@types/three": "0.182.0",
+    "prettier": "3.7.4",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "three": "0.182.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.1"
+  },
+  "devDependencies": {
+    "@designcodeio/threeui": "1.2.0",
+    "playwright-core": "1.58.2"
+  }
+}
