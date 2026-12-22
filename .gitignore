@@ -1,0 +1,8 @@
+*.csv
+__pycache__/
+.env
+logs/*
+!logs/.gitkeep
+node_modules/
+.venv/
+web/dist/
