@@ -2,6 +2,13 @@
 set -eu
 cd "$(dirname "$0")"
 if ! command -v python3 >/dev/null; then echo "Install Python 3.12 first."; exit 1; fi
+if [ ! -f web/dist/index.html ]; then
+  if ! command -v npm >/dev/null; then
+    echo "Install Node.js 24 or later to build the interface from source."
+    exit 1
+  fi
+  (cd web && npm ci && npm run build)
+fi
 if [ ! -x .venv/bin/python ]; then python3 -m venv .venv; fi
 if ! .venv/bin/python -c 'import flask' 2>/dev/null; then
   .venv/bin/python -m pip install -r requirements.txt
