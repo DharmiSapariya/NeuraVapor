@@ -1,0 +1,52 @@
+{
+  "type": "object",
+  "required": [
+    "hot",
+    "cold",
+    "flow",
+    "sound",
+    "water"
+  ],
+  "properties": {
+    "hot": {
+      "type": [
+        "number",
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "cold": {
+      "type": [
+        "number",
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "flow": {
+      "type": [
+        "number",
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "sound": {
+      "type": [
+        "number",
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "water": {
+      "type": [
+        "number",
+        "string",
+        "object",
+        "null"
+      ]
+    }
+  }
+}

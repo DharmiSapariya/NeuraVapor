@@ -1,0 +1,27 @@
+[
+  [
+    "IDLE",
+    "Start",
+    "RUNNING"
+  ],
+  [
+    "RUNNING",
+    "Stop",
+    "IDLE"
+  ],
+  [
+    "RUNNING",
+    "Trip",
+    "FAULT"
+  ],
+  [
+    "IDLE",
+    "Overheat",
+    "FAULT"
+  ],
+  [
+    "FAULT",
+    "Clear",
+    "IDLE"
+  ]
+]

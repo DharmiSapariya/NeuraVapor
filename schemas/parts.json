@@ -1,0 +1,791 @@
+{
+  "type": "object",
+  "required": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R19",
+    "R20"
+  ],
+  "properties": {
+    "R01": {
+      "type": "object",
+      "required": [
+        "name",
+        "role",
+        "check",
+        "wiring",
+        "sources",
+        "warning"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "check": {
+          "type": "string"
+        },
+        "wiring": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1
+        },
+        "warning": {
+          "type": "string"
+        }
+      }
+    },
+    "R02": {
+      "type": "object",
+      "required": [
+        "name",
+        "role",
+        "check",
+        "wiring",
+        "sources",
+        "warning"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "check": {
+          "type": "string"
+        },
+        "wiring": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1
+        },
+        "warning": {
+          "type": "string"
+        }
+      }
+    },
+    "R03": {
+      "type": "object",
+      "required": [
+        "name",
+        "role",
+        "check",
+        "wiring",
+        "sources",
+        "warning"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "check": {
+          "type": "string"
+        },
+        "wiring": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1
+        },
+        "warning": {
+          "type": "string"
+        }
+      }
+    },
+    "R04": {
+      "type": "object",
+      "required": [
+        "name",
+        "role",
+        "check",
+        "wiring",
+        "sources",
+        "warning"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "check": {
+          "type": "string"
+        },
+        "wiring": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1
+        },
+        "warning": {
+          "type": "string"
+        }
+      }
+    },
+    "R05": {
+      "type": "object",
+      "required": [
+        "name",
+        "role",
+        "check",
+        "wiring",
+        "sources",
+        "warning"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "check": {
+          "type": "string"
+        },
+        "wiring": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1
+        },
+        "warning": {
+          "type": "string"
+        }
+      }
+    },
+    "R06": {
+      "type": "object",
+      "required": [
+        "name",
+        "role",
+        "check",
+        "wiring",
+        "sources",
+        "warning"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "check": {
+          "type": "string"
+        },
+        "wiring": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1
+        },
+        "warning": {
+          "type": "string"
+        }
+      }
+    },
+    "R07": {
+      "type": "object",
+      "required": [
+        "name",
+        "role",
+        "check",
+        "wiring",
+        "sources",
+        "warning"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "check": {
+          "type": "string"
+        },
+        "wiring": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1
+        },
+        "warning": {
+          "type": "string"
+        }
+      }
+    },
+    "R08": {
+      "type": "object",
+      "required": [
+        "name",
+        "role",
+        "check",
+        "wiring",
+        "sources",
+        "warning"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "check": {
+          "type": "string"
+        },
+        "wiring": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1
+        },
+        "warning": {
+          "type": "string"
+        }
+      }
+    },
+    "R09": {
+      "type": "object",
+      "required": [
+        "name",
+        "role",
+        "check",
+        "wiring",
+        "sources",
+        "warning"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "check": {
+          "type": "string"
+        },
+        "wiring": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1
+        },
+        "warning": {
+          "type": "string"
+        }
+      }
+    },
+    "R10": {
+      "type": "object",
+      "required": [
+        "name",
+        "role",
+        "check",
+        "wiring",
+        "sources",
+        "warning"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "check": {
+          "type": "string"
+        },
+        "wiring": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1
+        },
+        "warning": {
+          "type": "string"
+        }
+      }
+    },
+    "R11": {
+      "type": "object",
+      "required": [
+        "name",
+        "role",
+        "check",
+        "wiring",
+        "sources",
+        "warning"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "check": {
+          "type": "string"
+        },
+        "wiring": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1
+        },
+        "warning": {
+          "type": "string"
+        }
+      }
+    },
+    "R12": {
+      "type": "object",
+      "required": [
+        "name",
+        "role",
+        "check",
+        "wiring",
+        "sources",
+        "warning"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "check": {
+          "type": "string"
+        },
+        "wiring": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1
+        },
+        "warning": {
+          "type": "string"
+        }
+      }
+    },
+    "R13": {
+      "type": "object",
+      "required": [
+        "name",
+        "role",
+        "check",
+        "wiring",
+        "sources",
+        "warning"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "check": {
+          "type": "string"
+        },
+        "wiring": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1
+        },
+        "warning": {
+          "type": "string"
+        }
+      }
+    },
+    "R14": {
+      "type": "object",
+      "required": [
+        "name",
+        "role",
+        "check",
+        "wiring",
+        "sources",
+        "warning"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "check": {
+          "type": "string"
+        },
+        "wiring": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1
+        },
+        "warning": {
+          "type": "string"
+        }
+      }
+    },
+    "R15": {
+      "type": "object",
+      "required": [
+        "name",
+        "role",
+        "check",
+        "wiring",
+        "sources",
+        "warning"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "check": {
+          "type": "string"
+        },
+        "wiring": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1
+        },
+        "warning": {
+          "type": "string"
+        }
+      }
+    },
+    "R16": {
+      "type": "object",
+      "required": [
+        "name",
+        "role",
+        "check",
+        "wiring",
+        "sources",
+        "warning"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "check": {
+          "type": "string"
+        },
+        "wiring": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1
+        },
+        "warning": {
+          "type": "string"
+        }
+      }
+    },
+    "R17": {
+      "type": "object",
+      "required": [
+        "name",
+        "role",
+        "check",
+        "wiring",
+        "sources"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "check": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "wiring": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1
+        }
+      }
+    },
+    "R18": {
+      "type": "object",
+      "required": [
+        "name",
+        "role",
+        "check",
+        "wiring",
+        "sources"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "check": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "wiring": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1
+        }
+      }
+    },
+    "R19": {
+      "type": "object",
+      "required": [
+        "name",
+        "role",
+        "check",
+        "wiring",
+        "sources"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "check": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "wiring": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1
+        }
+      }
+    },
+    "R20": {
+      "type": "object",
+      "required": [
+        "name",
+        "role",
+        "check",
+        "wiring",
+        "sources"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "check": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "wiring": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1
+        }
+      }
+    }
+  }
+}

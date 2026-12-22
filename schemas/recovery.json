@@ -1,0 +1,1 @@
+{"type":["null","object"],"required":["source","ml","hours","watts"],"properties":{"source":{"const":"live"},"ml":{"type":"number","exclusiveMinimum":0},"hours":{"type":"number","exclusiveMinimum":0},"watts":{"type":"number","exclusiveMinimum":0}}}

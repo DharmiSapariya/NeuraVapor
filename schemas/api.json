@@ -1,0 +1,165 @@
+{
+  "type": "object",
+  "required": [
+    "api_version",
+    "source",
+    "seq",
+    "sample_age_s",
+    "fresh",
+    "run_id",
+    "state",
+    "fault",
+    "time",
+    "hot",
+    "cold",
+    "flow",
+    "flow_ok",
+    "water",
+    "sound",
+    "target",
+    "duty",
+    "limits",
+    "max_hot",
+    "collected_ml",
+    "calibrated"
+  ],
+  "properties": {
+    "api_version": {
+      "const": 2
+    },
+    "source": {
+      "type": "string"
+    },
+    "seq": {
+      "type": "number"
+    },
+    "sample_age_s": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "fresh": {
+      "type": "boolean"
+    },
+    "run_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "state": {
+      "type": "string"
+    },
+    "fault": {
+      "type": "string"
+    },
+    "time": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hot": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "cold": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "flow": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "flow_ok": {
+      "type": "boolean"
+    },
+    "water": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "sound": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "target": {
+      "type": "number"
+    },
+    "duty": {
+      "type": "object",
+      "required": [
+        "pump",
+        "peltier",
+        "heater",
+        "fan"
+      ],
+      "properties": {
+        "pump": {
+          "type": "number"
+        },
+        "peltier": {
+          "type": "number"
+        },
+        "heater": {
+          "type": "number"
+        },
+        "fan": {
+          "type": "number"
+        }
+      }
+    },
+    "limits": {
+      "type": "array",
+      "minItems": 1
+    },
+    "max_hot": {
+      "type": "number"
+    },
+    "collected_ml": {
+      "type": [
+        "number",
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "calibrated": {
+      "type": "object",
+      "required": [
+        "hot",
+        "cold",
+        "flow",
+        "water",
+        "sound"
+      ],
+      "properties": {
+        "hot": {
+          "type": "boolean"
+        },
+        "cold": {
+          "type": "boolean"
+        },
+        "flow": {
+          "type": "boolean"
+        },
+        "water": {
+          "type": "boolean"
+        },
+        "sound": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

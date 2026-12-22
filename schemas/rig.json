@@ -1,0 +1,43 @@
+{
+  "type": "object",
+  "required": [
+    "cutoff",
+    "fuse",
+    "divider",
+    "pull_downs"
+  ],
+  "properties": {
+    "cutoff": {
+      "type": [
+        "number",
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "fuse": {
+      "type": [
+        "number",
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "divider": {
+      "type": [
+        "number",
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "pull_downs": {
+      "type": [
+        "number",
+        "string",
+        "object",
+        "null"
+      ]
+    }
+  }
+}

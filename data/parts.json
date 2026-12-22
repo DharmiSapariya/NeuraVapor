@@ -1,0 +1,202 @@
+{
+  "R01": {
+    "name": "Base plate",
+    "role": "Holds every part at its measured place",
+    "check": "Parts sit flat and dry",
+    "wiring": null,
+    "sources": [
+      "docs/SPEC.md#R01"
+    ],
+    "warning": "A to-scale plan before K13 is done"
+  },
+  "R02": {
+    "name": "Water tank",
+    "role": "Holds the loop water",
+    "check": "Fill line before every run",
+    "wiring": null,
+    "sources": [
+      "docs/SPEC.md#R02"
+    ],
+    "warning": "The collected product water"
+  },
+  "R03": {
+    "name": "Level sensor",
+    "role": "Watches that the loop has water",
+    "check": "Reading rises when dipped",
+    "wiring": null,
+    "sources": [
+      "docs/SPEC.md#R03"
+    ],
+    "warning": "A volume gauge"
+  },
+  "R04": {
+    "name": "Pump",
+    "role": "Moves water round the loop",
+    "check": "Primed, never dry",
+    "wiring": null,
+    "sources": [
+      "docs/SPEC.md#R04"
+    ],
+    "warning": "A metering pump with known flow"
+  },
+  "R05": {
+    "name": "Tubing runs",
+    "role": "Carries the water",
+    "check": "No kinks, no drips",
+    "wiring": null,
+    "sources": [
+      "docs/SPEC.md#R05"
+    ],
+    "warning": "The vapour path"
+  },
+  "R06": {
+    "name": "Flow sensor",
+    "role": "Confirms water is moving",
+    "check": "Arrow matches flow",
+    "wiring": null,
+    "sources": [
+      "docs/SPEC.md#R06"
+    ],
+    "warning": "A precise flow meter at low flow"
+  },
+  "R07": {
+    "name": "Water block and resistor assembly",
+    "role": "Puts heat into the water",
+    "check": "Block warm only with flow",
+    "wiring": null,
+    "sources": [
+      "docs/SPEC.md#R07"
+    ],
+    "warning": "A real server heat load"
+  },
+  "R08": {
+    "name": "Hot syringe",
+    "role": "Presents hot water to the vapour outlet",
+    "check": "Seals at stubs and tip",
+    "wiring": null,
+    "sources": [
+      "docs/SPEC.md#R08"
+    ],
+    "warning": "A membrane contactor"
+  },
+  "R09": {
+    "name": "PTFE filter",
+    "role": "Stops liquid, passes vapour",
+    "check": "Membrane dry on the outlet side",
+    "wiring": null,
+    "sources": [
+      "docs/SPEC.md#R09"
+    ],
+    "warning": "A drinking water filter rating"
+  },
+  "R10": {
+    "name": "Cold syringe and Peltier stack",
+    "role": "Condenses the vapour",
+    "check": "Cold face touches the syringe",
+    "wiring": null,
+    "sources": [
+      "docs/SPEC.md#R10"
+    ],
+    "warning": "A refrigerator with known capacity"
+  },
+  "R11": {
+    "name": "Raspberry Pi Zero 2 W",
+    "role": "Runs control, safety and the server",
+    "check": "Own USB supply",
+    "wiring": null,
+    "sources": [
+      "docs/SPEC.md#R11"
+    ],
+    "warning": "The load power source"
+  },
+  "R12": {
+    "name": "Driver boards",
+    "role": "Switch the 12 V loads",
+    "check": "Sinks not too hot to touch",
+    "wiring": null,
+    "sources": [
+      "docs/SPEC.md#R12"
+    ],
+    "warning": "Lossless switches"
+  },
+  "R13": {
+    "name": "ADS1115 module",
+    "role": "Reads analog sensors",
+    "check": "Address 0x48 appears",
+    "wiring": null,
+    "sources": [
+      "docs/SPEC.md#R13"
+    ],
+    "warning": "A calibrated instrument"
+  },
+  "R14": {
+    "name": "Sound sensor",
+    "role": "Estimates noise",
+    "check": "Responds to a clap",
+    "wiring": null,
+    "sources": [
+      "docs/SPEC.md#R14"
+    ],
+    "warning": "A sound level meter"
+  },
+  "R15": {
+    "name": "Power supplies and fuse",
+    "role": "Supply the loads",
+    "check": "Ratings exceed summed current",
+    "wiring": null,
+    "sources": [
+      "docs/SPEC.md#R15"
+    ],
+    "warning": "A measured power reading"
+  },
+  "R16": {
+    "name": "Thermal cutoff",
+    "role": "Cuts the heater if software fails",
+    "check": "Fitted and continuity checked",
+    "wiring": null,
+    "sources": [
+      "docs/SPEC.md#R16"
+    ],
+    "warning": "The software limit"
+  },
+  "R17": {
+    "name": "Signal wiring layer",
+    "role": "Carries control and sensor signals.",
+    "check": "Verify BCM pin numbers.",
+    "wiring": null,
+    "sources": [
+      "docs/SPEC.md#R17"
+    ],
+    "warning": "A power connection"
+  },
+  "R18": {
+    "name": "Power wiring layer",
+    "role": "Shows the load supply paths.",
+    "check": "Trace the adapter connections.",
+    "wiring": null,
+    "sources": [
+      "docs/SPEC.md#R18"
+    ],
+    "warning": "The low voltage signals"
+  },
+  "R19": {
+    "name": "Protection components",
+    "role": "Marks proposed protection.",
+    "check": "Verify every protection on the bench.",
+    "wiring": null,
+    "sources": [
+      "docs/SPEC.md#R19"
+    ],
+    "warning": "Evidence that protection is fitted"
+  },
+  "R20": {
+    "name": "Explode and reset controls",
+    "role": "Separates assembly parts for inspection.",
+    "check": "Reset before inspecting relative positions.",
+    "wiring": null,
+    "sources": [
+      "docs/SPEC.md#R20"
+    ],
+    "warning": "A measured gap"
+  }
+}

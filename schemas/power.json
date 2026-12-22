@@ -1,0 +1,131 @@
+{
+  "type": "object",
+  "required": [
+    "heater",
+    "fan",
+    "pump",
+    "peltier"
+  ],
+  "properties": {
+    "heater": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "required": [
+        "volts",
+        "amps",
+        "date",
+        "meter"
+      ],
+      "properties": {
+        "volts": {
+          "type": "number",
+          "minimum": 0
+        },
+        "amps": {
+          "type": "number",
+          "minimum": 0
+        },
+        "date": {
+          "type": "string",
+          "minLength": 1
+        },
+        "meter": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "fan": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "required": [
+        "volts",
+        "amps",
+        "date",
+        "meter"
+      ],
+      "properties": {
+        "volts": {
+          "type": "number",
+          "minimum": 0
+        },
+        "amps": {
+          "type": "number",
+          "minimum": 0
+        },
+        "date": {
+          "type": "string",
+          "minLength": 1
+        },
+        "meter": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "pump": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "required": [
+        "volts",
+        "amps",
+        "date",
+        "meter"
+      ],
+      "properties": {
+        "volts": {
+          "type": "number",
+          "minimum": 0
+        },
+        "amps": {
+          "type": "number",
+          "minimum": 0
+        },
+        "date": {
+          "type": "string",
+          "minLength": 1
+        },
+        "meter": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "peltier": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "required": [
+        "volts",
+        "amps",
+        "date",
+        "meter"
+      ],
+      "properties": {
+        "volts": {
+          "type": "number",
+          "minimum": 0
+        },
+        "amps": {
+          "type": "number",
+          "minimum": 0
+        },
+        "date": {
+          "type": "string",
+          "minLength": 1
+        },
+        "meter": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
