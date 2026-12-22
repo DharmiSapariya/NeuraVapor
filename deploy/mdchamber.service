@@ -1,0 +1,19 @@
+[Unit]
+Description=MD chamber controller and remote page
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WatchdogSec=15
+NotifyAccess=main
+Environment=MD_SIMULATE=1
+User=__USER__
+WorkingDirectory=__DIR__
+EnvironmentFile=-__DIR__/.env
+ExecStart=__DIR__/.venv/bin/python -m controller.app
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+
+[Install]
+WantedBy=multi-user.target
