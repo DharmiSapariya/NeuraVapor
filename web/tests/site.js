@@ -1,7 +1,7 @@
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-const base = "http://127.0.0.1:4187/";
+const base = process.env.SITE_URL || "http://127.0.0.1:4190/";
 const browser = await chromium.launch({
   channel: "chrome",
   args: ["--enable-unsafe-swiftshader"],
@@ -29,7 +29,7 @@ try {
           Rig: ".rig canvas",
           Hall: ".hallFloor canvas",
           Runs: 'select[aria-label="Run"]',
-          Bench: "#section",
+          Bench: ".cutCanvas canvas, #section",
         }[name],
       )
       .waitFor();
@@ -50,16 +50,17 @@ try {
   const speed = page.getByLabel("Simulation speed");
   await speed.selectOption("10");
   await click("Start");
+  console.log("Start", await page.locator(".status").innerText());
   await page.waitForFunction(() =>
-    [...document.querySelectorAll(".controls .line")].some(
+    [...document.querySelectorAll(".interlocks .line")].some(
       (el) =>
         el.textContent.includes("Flow ≥") && el.textContent.includes("Pass"),
     ),
   );
   await click("Dismiss");
   await page.evaluate(() => scrollTo(0, 0));
-  await page.screenshot({ path: "../docs/frontend/step2/bench.png" });
-  await page.getByText("Simulation scenarios", { exact: true }).click();
+  await page.screenshot({ path: "../docs/frontend/preview/test-bench.png" });
+
   await page.getByLabel("Scenario", { exact: true }).selectOption("blocked");
   await page
     .getByText(/no flow detected/)
@@ -98,7 +99,7 @@ try {
   await click("CSV");
   const csv = fs.readFileSync(await (await download).path(), "utf8");
   assert.match(csv, /no flow detected/);
-  await page.screenshot({ path: "../docs/frontend/step2/runs.png" });
+  await page.screenshot({ path: "../docs/frontend/preview/test-runs.png" });
   console.log(
     "Blocked trip, reload, saved run, both samples, comparison and CSV OK",
   );
@@ -108,9 +109,10 @@ try {
   await page.setViewportSize({ width: 1440, height: 900 });
   await speed.selectOption("4");
   await click("Start");
+  console.log("Start", await page.locator(".status").innerText());
   await click("Dismiss");
   await page.waitForTimeout(1200);
-  await page.screenshot({ path: "../docs/frontend/step2/desktop.png" });
+  await page.screenshot({ path: "../docs/frontend/preview/test-desktop.png" });
   await page.locator(".stop").click();
   await page.waitForTimeout(Math.max(0, 61000 - (Date.now() - start)));
   assert.deepEqual(errors, []);
