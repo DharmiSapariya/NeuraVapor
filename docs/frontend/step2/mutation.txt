@@ -1,0 +1,159 @@
+✖ parity: normal (6.610458ms)
+✖ parity: blocked (0.737375ms)
+✖ parity: failure (0.474584ms)
+✖ parity: low (0.399833ms)
+✔ parity: overheat (0.565541ms)
+✖ parity: missing (0.4145ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 1
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 208.102
+
+✖ failing tests:
+
+test at tests/parity.test.ts:11:3
+✖ parity: normal (6.610458ms)
+  AssertionError [ERR_ASSERTION]: normal snapshot 1 duty
+  + actual - expected
+
+    {
+      fan: 1,
+  +   heater: 0.5,
+  -   heater: 0.6,
+      peltier: 0.3,
+      pump: 0.8
+    }
+
+      at check (file://<repo>/web/tests/parity.test.ts:22:14)
+      at TestContext.<anonymous> (file://<repo>/web/tests/parity.test.ts:27:51)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { pump: 0.8, peltier: 0.3, heater: 0.5, fan: 1 },
+    expected: { pump: 0.8, peltier: 0.3, heater: 0.6, fan: 1 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/parity.test.ts:11:3
+✖ parity: blocked (0.737375ms)
+  AssertionError [ERR_ASSERTION]: blocked snapshot 1 duty
+  + actual - expected
+
+    {
+      fan: 1,
+  +   heater: 0.5,
+  -   heater: 0.6,
+      peltier: 0.3,
+      pump: 0.8
+    }
+
+      at check (file://<repo>/web/tests/parity.test.ts:22:14)
+      at TestContext.<anonymous> (file://<repo>/web/tests/parity.test.ts:27:51)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { pump: 0.8, peltier: 0.3, heater: 0.5, fan: 1 },
+    expected: { pump: 0.8, peltier: 0.3, heater: 0.6, fan: 1 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/parity.test.ts:11:3
+✖ parity: failure (0.474584ms)
+  AssertionError [ERR_ASSERTION]: failure snapshot 1 duty
+  + actual - expected
+
+    {
+      fan: 1,
+  +   heater: 0.5,
+  -   heater: 0.6,
+      peltier: 0.3,
+      pump: 0.8
+    }
+
+      at check (file://<repo>/web/tests/parity.test.ts:22:14)
+      at TestContext.<anonymous> (file://<repo>/web/tests/parity.test.ts:27:51)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { pump: 0.8, peltier: 0.3, heater: 0.5, fan: 1 },
+    expected: { pump: 0.8, peltier: 0.3, heater: 0.6, fan: 1 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/parity.test.ts:11:3
+✖ parity: low (0.399833ms)
+  AssertionError [ERR_ASSERTION]: low snapshot 1 duty
+  + actual - expected
+
+    {
+      fan: 1,
+  +   heater: 0.5,
+  -   heater: 0.6,
+      peltier: 0.3,
+      pump: 0.8
+    }
+
+      at check (file://<repo>/web/tests/parity.test.ts:22:14)
+      at TestContext.<anonymous> (file://<repo>/web/tests/parity.test.ts:27:51)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { pump: 0.8, peltier: 0.3, heater: 0.5, fan: 1 },
+    expected: { pump: 0.8, peltier: 0.3, heater: 0.6, fan: 1 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/parity.test.ts:11:3
+✖ parity: missing (0.4145ms)
+  AssertionError [ERR_ASSERTION]: missing snapshot 2 duty
+  + actual - expected
+
+    {
+      fan: 1,
+  +   heater: 0.5,
+  -   heater: 0.6,
+      peltier: 0.3,
+      pump: 0.8
+    }
+
+      at check (file://<repo>/web/tests/parity.test.ts:22:14)
+      at TestContext.<anonymous> (file://<repo>/web/tests/parity.test.ts:27:51)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { pump: 0.8, peltier: 0.3, heater: 0.5, fan: 1 },
+    expected: { pump: 0.8, peltier: 0.3, heater: 0.6, fan: 1 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

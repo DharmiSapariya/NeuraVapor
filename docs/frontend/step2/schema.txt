@@ -1,0 +1,3 @@
+sensor error: simulated failure
+FAULT: over-temperature (68.0 C)
+Status schema passed for Flask and browser before first tick and in all six scenarios

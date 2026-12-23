@@ -1,0 +1,7 @@
+Bench Stop visible at 390 × 844
+Runs Stop visible at 390 × 844
+Blocked trip, reload, saved run, both samples, comparison and CSV OK
+Rig Stop visible at 390 × 844
+Hall Stop visible at 390 × 844
+Bench Stop visible at 390 × 844
+At least 60 seconds observed. No external, /api/ or page errors.

@@ -1,0 +1,59 @@
+test_auth (tests.test_api.Contract.test_auth) ... ok
+test_contract (tests.test_api.Contract.test_contract) ... ok
+test_parts (tests.test_api.Contract.test_parts) ... ok
+test_runs (tests.test_api.Contract.test_runs) ... ok
+test_A02_A03_A04_A10 (tests.test_catalogue.Catalogue.test_A02_A03_A04_A10) ... ok
+test_A05_A06 (tests.test_catalogue.Catalogue.test_A05_A06) ... ok
+test_A08_A09 (tests.test_catalogue.Catalogue.test_A08_A09) ... ok
+test_C01 (tests.test_catalogue.Catalogue.test_C01) ... ok
+test_C02_C03 (tests.test_catalogue.Catalogue.test_C02_C03) ... ok
+test_C04_C05_C16_C18 (tests.test_catalogue.Catalogue.test_C04_C05_C16_C18) ... FAULT: over-temperature (65.0 C)
+FAULT: over-temperature (70.0 C)
+ok
+test_C06_C07 (tests.test_catalogue.Catalogue.test_C06_C07) ... FAULT: water level low (199)
+ok
+test_C08_C09_C10_C11 (tests.test_catalogue.Catalogue.test_C08_C09_C10_C11) ... FAULT: no flow detected
+ok
+test_C12_C13_C14_C15 (tests.test_catalogue.Catalogue.test_C12_C13_C14_C15) ... sensor error: invalid temperature
+sensor error: invalid temperature
+sensor error: invalid temperature
+FAULT: sensor read failed
+ok
+test_C17_C19 (tests.test_catalogue.Catalogue.test_C17_C19) ... ok
+test_C20_C21_C22 (tests.test_catalogue.Catalogue.test_C20_C21_C22) ... ok
+test_C23_C24 (tests.test_catalogue.Catalogue.test_C23_C24) ... ok
+test_C25 (tests.test_catalogue.Catalogue.test_C25) ... FAULT: controller error: forced
+ok
+test_C26 (tests.test_catalogue.Catalogue.test_C26) ... ok
+test_failure (tests.test_control.Trips.test_failure) ... sensor error: division by zero
+sensor error: division by zero
+sensor error: division by zero
+FAULT: sensor read failed
+ok
+test_first_error (tests.test_control.Trips.test_first_error) ... sensor error: division by zero
+ok
+test_flow (tests.test_control.Trips.test_flow) ... FAULT: no flow detected
+ok
+test_heat (tests.test_control.Trips.test_heat) ... FAULT: over-temperature (65.0 C)
+ok
+test_idle_heat (tests.test_control.Trips.test_idle_heat) ... FAULT: over-temperature (66.0 C)
+ok
+test_invalid (tests.test_control.Trips.test_invalid) ... sensor error: invalid temperature
+FAULT: over-temperature (85.0 C)
+sensor error: invalid temperature
+sensor error: invalid temperature
+ok
+test_low (tests.test_control.Trips.test_low) ... FAULT: water level low (0)
+ok
+test_scripts_locked (tests.test_control.Trips.test_scripts_locked) ... ok
+test_setpoint (tests.test_control.Trips.test_setpoint) ... ok
+test_watchdog (tests.test_control.Trips.test_watchdog) ... ok
+test_files (tests.test_schema.Schemas.test_files) ... ok
+test_status (tests.test_schema.Schemas.test_status) ... sensor error: simulated failure
+FAULT: over-temperature (68.0 C)
+ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.385s
+
+OK
