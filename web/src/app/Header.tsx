@@ -1,3 +1,4 @@
+import { site } from "../data/client";
 import { fmt } from "../Section";
 import type { Telemetry } from "../data/useTelemetry";
 import type { Keyboard } from "./useKeyboard";
@@ -27,7 +28,7 @@ export function Header({
   dark: boolean;
   theme: (v: boolean) => void;
 }) {
-  const { token, raw: sample, label, age, polls, send } = telemetry;
+  const { connected, raw: sample, label, age, polls, send } = telemetry;
   const { stop } = keys;
   const { bench, page } = route;
   return (
@@ -35,7 +36,7 @@ export function Header({
       <a href="#bench" className="logo">
         NeuraVapour
       </a>
-      {token && (
+      {connected && (
         <nav>
           {["Bench", "Rig", "Runs", "Hall"].map((k, i) => (
             <a
@@ -54,7 +55,24 @@ export function Header({
       {sample && (
         <div className="meter">
           <small>
-            {label} · {fmt(age)} s
+            {label}{" "}
+            {site && (
+              <select
+                className="simSpeed"
+                aria-label="Simulation speed"
+                value={telemetry.speed}
+                onChange={(e) =>
+                  telemetry.setSpeed(Number(e.target.value) as 1 | 4 | 10)
+                }
+              >
+                {[1, 4, 10].map((v) => (
+                  <option key={v} value={v}>
+                    {v}×
+                  </option>
+                ))}
+              </select>
+            )}{" "}
+            · {fmt(age)} s
           </small>
           <div>
             {polls.map((v, i) => (
@@ -65,13 +83,17 @@ export function Header({
       )}
       <button
         onClick={() => {
-          localStorage.theme = dark ? "light" : "dark";
+          try {
+            localStorage.theme = dark ? "light" : "dark";
+          } catch {
+            /* Theme remains available in memory */
+          }
           theme(!dark);
         }}
       >
         {dark ? "Light" : "Dark"}
       </button>
-      {token && (
+      {connected && (
         <>
           {page === "runs" && <Start telemetry={telemetry} />}
           <button ref={stop} className="stop" onClick={() => send("stop")}>

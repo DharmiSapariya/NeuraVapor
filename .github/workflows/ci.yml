@@ -14,3 +14,10 @@ jobs:
       - run: make setup test
       - run: make build
       - run: cd web && npm test
+      - name: Check parity and generated sample recordings
+        run: |
+          .venv/bin/python tools/parity.py web/tests/fixtures/parity.json
+          node tools/samples.mjs
+          git diff --exit-code -- web/tests/fixtures/parity.json web/src/data/browser/samples.json
+          .venv/bin/python tools/validate_status.py
+      - run: cd web && npm run build:site

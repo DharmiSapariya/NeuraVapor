@@ -1,3 +1,4 @@
+import { site } from "../data/client";
 import type { Keyboard } from "./useKeyboard";
 export function Footer({
   source,
@@ -14,7 +15,7 @@ export function Footer({
         Keyboard help (?)
       </button>
       <small>Dewline　 /　 {source} · API v2</small>
-      <button onClick={forget}>Forget token</button>
+      {!site && <button onClick={forget}>Forget token</button>}
     </footer>
   );
 }

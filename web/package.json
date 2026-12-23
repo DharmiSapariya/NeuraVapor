@@ -4,9 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node --test tests/*.mjs",
+    "test": "node --test tests/*.mjs tests/*.test.ts",
     "build": "tsc --noEmit && vite build",
-    "dev": "vite"
+    "dev": "vite",
+    "build:site": "tsc --noEmit && vite build --mode site && node tests/check-site.mjs"
   },
   "keywords": [],
   "author": "",

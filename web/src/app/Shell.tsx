@@ -2,7 +2,7 @@ import { useState, Suspense } from "react";
 import { Runs } from "../views/Runs";
 import { Bench } from "../views/Bench";
 import { useTelemetry } from "../data/useTelemetry";
-import { api } from "../data/server";
+import { api, site } from "../data/client";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { useRoute } from "./router";
@@ -16,7 +16,7 @@ export function Shell({ Hall, Rig, Rain }) {
   const {
     sample: s,
     raw: sample,
-    token,
+    connected,
     setToken,
     msg,
     setMessage,
@@ -27,12 +27,18 @@ export function Shell({ Hall, Rig, Rain }) {
     forget,
   } = telemetry;
   const lost = link === "lost";
-  const [dark, theme] = useState(localStorage.theme === "dark"),
+  const [dark, theme] = useState(() => {
+      try {
+        return localStorage.theme === "dark";
+      } catch {
+        return false;
+      }
+    }),
     [scenario, scenarioSet] = useState("normal");
   return (
     <div className={dark ? "dark app" : "app"}>
       <Header {...{ telemetry, route, keys, dark, theme }} />
-      {token && page === "hall" && (
+      {connected && page === "hall" && (
         <div className="simBand">Everything on this view is simulated.</div>
       )}
       <dialog ref={help}>
@@ -49,12 +55,18 @@ export function Shell({ Hall, Rig, Rain }) {
       <main
         className={(labels ? "" : "hideLabels ") + (dims ? "" : "hideDims")}
       >
+        {telemetry.storageBlocked && (
+          <p role="status">
+            Browser storage unavailable. Runs will last only until this tab
+            reloads.
+          </p>
+        )}
         {msg && (
           <div role="alert" className="notice">
             {msg} <button onClick={() => setMessage("")}>Dismiss</button>
           </div>
         )}
-        {!token ? (
+        {!site && !connected ? (
           <form
             className="login"
             onSubmit={(e) => {

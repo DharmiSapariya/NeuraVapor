@@ -3,6 +3,13 @@ import { useEffect, useState } from "react";
 import { parse } from "../model";
 import { Section } from "../Section";
 import { Chart, Raw } from "../Instruments";
+function runLabel(id: string) {
+  return id === "sim-sample-clean"
+    ? "Sample, simulated · Clean run"
+    : id === "sim-sample-blocked"
+      ? "Sample, simulated · Blocked flow"
+      : id;
+}
 export function Runs({ api, seq }) {
   const [list, L] = useState([]),
     [rows, R] = useState([]),
@@ -61,7 +68,11 @@ export function Runs({ api, seq }) {
     );
     return () => clearTimeout(timer);
   }, [i, play, speed, rows]);
-  const options = list.map((v) => <option key={v}>{v}</option>);
+  const options = list.map((v) => (
+    <option key={v} value={v}>
+      {runLabel(v)}
+    </option>
+  ));
   return (
     <>
       <section>
@@ -155,9 +166,14 @@ export function Runs({ api, seq }) {
               s={rows[i]}
               replay
               label={
-                id.startsWith("sim-") ? "Replay · Simulated" : "Replay · Legacy"
+                id.startsWith("sim-sample-")
+                  ? "Replay · Sample, simulated"
+                  : id.startsWith("sim-")
+                    ? "Replay · Simulated"
+                    : "Replay · Legacy"
               }
             />
+            {second && <small>Comparison · {runLabel(second)}</small>}
             <Chart rows={rows.slice(0, i + 1)} other={other} />
           </div>
           <div>

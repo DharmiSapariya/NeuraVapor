@@ -547,3 +547,21 @@ dialog {
   padding: 28px;
   min-width: min(340px, 90%);
 }
+.simSpeed {
+  min-height: 34px;
+  padding: 3px 5px;
+  font: inherit;
+  color: var(--ink);
+}
+@media (max-width: 520px) {
+  header:has(.simSpeed) .meter {
+    order: 4;
+    flex-basis: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  header:has(.simSpeed) .meter small {
+    font-size: 15px;
+  }
+}
