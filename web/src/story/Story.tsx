@@ -1,3 +1,4 @@
+import { Opening } from "./Opening";
 import { Experiments } from "./Experiments";
 import filmPoster from "./film.jpg";
 import film from "../../../docs/frontend/preview/journey.mp4";
@@ -312,6 +313,7 @@ export function Story({ dark, theme }) {
   ];
   return (
     <div className="story" data-chapter={chapter} ref={root}>
+      <Opening />
       <header>
         <a className="skip" href="#bench">
           Skip the story

@@ -1,0 +1,79 @@
+.opening {
+  display: none;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opening.playing {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    overflow: hidden;
+  }
+  .opening.playing::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--pane);
+    animation: unveilLab 1.35s both;
+  }
+  .opening.playing svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: -56px 0 0 -48px;
+    width: 96px;
+    height: 112px;
+    overflow: visible;
+    animation: dockMark 1.35s cubic-bezier(0.72, 0, 0.18, 1) both;
+  }
+  .opening.playing + header .logo::before {
+    visibility: hidden;
+  }
+  .opening .pool {
+    fill: #12665e;
+    animation: riseWater 0.62s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .opening .heatCap {
+    fill: #ac4c25;
+    animation: settleHeat 0.62s 0.09s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .dark .opening .pool {
+    fill: #83daca;
+  }
+  .dark .opening .heatCap {
+    fill: #ffab77;
+  }
+  @keyframes riseWater {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+  }
+  @keyframes settleHeat {
+    from {
+      opacity: 0;
+      transform: translateY(-22px);
+    }
+  }
+  @keyframes dockMark {
+    0%,
+    49% {
+      transform: translate(50vw, 50svh);
+    }
+    100% {
+      transform: translate(var(--landing-x), var(--landing-y))
+        scale(var(--landing-scale));
+    }
+  }
+  @keyframes unveilLab {
+    0%,
+    50% {
+      opacity: 1;
+    }
+    95%,
+    100% {
+      opacity: 0;
+    }
+  }
+}
