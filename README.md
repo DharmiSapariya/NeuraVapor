@@ -44,6 +44,12 @@ Open [the local controller](http://127.0.0.1:8000/#bench) with the default simul
 
 </details>
 
+## Deploy the browser simulator
+
+Import this repository into Vercel with the project root set to `.`. The [root configuration](vercel.json) installs the locked dependencies in `web`, runs the standalone build and publishes only `web/dist`. Keep the repository root available during the build because the simulator imports the part register, process diagram and film from shared folders.
+
+For another static host, run `npm --prefix web ci` and `npm --prefix web run build:site` from the repository root. Publish the contents of `web/dist` at the domain root. The browser version needs no API token or Python server. Saved runs stay in the browser.
+
 ## Inside the laboratory
 
 Select a screenshot for the full-size view. The links below open the local browser build.
