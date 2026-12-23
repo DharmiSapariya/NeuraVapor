@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
 export function useRoute() {
   const [route, routeTo] = useState(location.hash.slice(1));
-  const [page, id] = route.replace(/^rig-/, "rig/").split("/");
+  const [path, search] = route.split("?");
+  const query = new URLSearchParams(search);
+  const [page, id] = path.replace(/^rig-/, "rig/").split("/");
   useEffect(() => {
     const hash = () => {
       routeTo(location.hash.slice(1));
@@ -12,6 +14,6 @@ export function useRoute() {
       window.removeEventListener("hashchange", hash);
     };
   }, []);
-  const bench = !["rig", "parts", "runs", "hall"].includes(page);
-  return { page, id, bench };
+  const bench = !["rig", "parts", "runs", "hall", "about"].includes(page);
+  return { page, id, bench, query, route };
 }

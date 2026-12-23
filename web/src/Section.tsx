@@ -81,7 +81,7 @@ async function exportSVG() {
   a.click();
 }
 export function Section({ s, label, replay = false }) {
-  const [cut, C] = useState(false);
+  const [cut, C] = useState(!replay);
   const [step, go] = useState(-1),
     [trail, trails] = useState(false),
     [pause, freeze] = useState(false);

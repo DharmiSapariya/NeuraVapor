@@ -14,7 +14,7 @@ export function Footer({
       <button onClick={() => help.current.showModal()}>
         Keyboard help (?)
       </button>
-      <small>Dewline　 /　 {source} · API v2</small>
+      <small>Designed and built with love by Dharmi ♥ · {source}</small>
       {!site && <button onClick={forget}>Forget token</button>}
     </footer>
   );

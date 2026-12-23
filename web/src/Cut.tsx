@@ -1,3 +1,4 @@
+import { acquire, release, onLoss } from "./stage/renderer";
 import { quality } from "./quality";
 import React, { useRef, useState, useEffect } from "react";
 import * as T from "three";
@@ -17,7 +18,7 @@ export default function Cut({ s, pause, label, trail, onClose }) {
       cam = new T.OrthographicCamera(-8, 8, 4, -4, 0.1, 80);
     let renderer: T.WebGLRenderer;
     try {
-      renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+      renderer = acquire();
     } catch {
       F(true);
       return;
@@ -25,7 +26,7 @@ export default function Cut({ s, pause, label, trail, onClose }) {
     const tier = quality();
     const canvas = renderer.domElement;
     el.append(canvas);
-    canvas.addEventListener("webglcontextlost", (e) => {
+    onLoss(canvas, (e) => {
       e.preventDefault();
       F(true);
     });
@@ -204,7 +205,7 @@ export default function Cut({ s, pause, label, trail, onClose }) {
         o.geometry?.dispose();
         [o.material].flat().forEach((m) => m?.dispose());
       });
-      renderer.dispose();
+      release(renderer);
       canvas.remove();
       sync.current = null;
     };
@@ -228,6 +229,9 @@ export default function Cut({ s, pause, label, trail, onClose }) {
     s.duty?.fan,
     document.querySelector(".app")?.className,
   ]);
+  useEffect(() => {
+    if (failed) onClose();
+  }, [failed]);
   return (
     <>
       <div
@@ -244,7 +248,7 @@ export default function Cut({ s, pause, label, trail, onClose }) {
       )}
       <div className="line">
         <small>Heater → Water → PTFE → Gap → Plate → Cooler</small>
-        <button onClick={onClose}>Section drawing</button>
+        <button onClick={onClose}>Drawing</button>
       </div>
       <label>
         Cut depth · {depth}/10

@@ -1,43 +1,26 @@
 @font-face {
   font-family: Atkinson;
+  font-display: swap;
   src: url("@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2");
 }
 @font-face {
   font-family: Bricolage;
+  font-display: swap;
   src: url("@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2");
 }
 * {
   box-sizing: border-box;
 }
 .app {
-  --ground: #e5ecec;
-  --pane: #f7fafa;
-  --ink: #10272e;
-  --soft: #47616a;
-  --hot: #a8401a;
-  --cold: #175f9e;
-  --water: #0a6f6a;
-  --fault: #9e0f38;
-  --caution: #7a5200;
-  --rule: color-mix(in srgb, var(--soft) 40%, var(--pane));
   background: var(--ground);
   color: var(--ink);
   min-height: 100vh;
   font:
-    500 16px/1.36 Atkinson,
+    400 17px/1.5 Atkinson,
     sans-serif;
   font-variant-numeric: tabular-nums;
 }
 .dark {
-  --ground: #0c2026;
-  --pane: #142d34;
-  --ink: #e3eeee;
-  --soft: #9db6bc;
-  --hot: #f08a5b;
-  --cold: #6db4f0;
-  --water: #4cc9bf;
-  --fault: #ff7a98;
-  --caution: #e8b84b;
   color-scheme: dark;
 }
 header,
@@ -64,11 +47,9 @@ nav,
 }
 header {
   background: var(--pane);
-  border-bottom: 1px solid var(--ink);
-  padding: 10px 3%;
+
   position: sticky;
   top: 0;
-  z-index: 3;
 }
 .spacer {
   flex: 1;
@@ -149,7 +130,6 @@ section,
 .bottom {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 365px;
-  gap: 14px;
 }
 .layout > div {
   min-width: 0;
@@ -166,12 +146,10 @@ select,
 input {
   color: inherit;
   background: var(--pane);
-  border: 1px solid var(--soft);
   padding: 8px 13px;
-  min-height: 42px;
+
   font: inherit;
   max-width: 100%;
-  border-radius: 3px;
 }
 button,
 select,
@@ -455,16 +433,6 @@ th {
     font-size: 11px;
   }
 }
-.simBand {
-  position: sticky;
-  top: 75px;
-  z-index: 2;
-  background: var(--ink);
-  color: var(--pane);
-  text-align: center;
-  padding: 8px;
-  font-weight: 650;
-}
 .hallGrid {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(310px, 1fr);
@@ -520,9 +488,6 @@ th {
 @media (max-width: 899px) {
   .hallGrid {
     display: block;
-  }
-  .simBand {
-    top: 0;
   }
   .inset {
     display: block;

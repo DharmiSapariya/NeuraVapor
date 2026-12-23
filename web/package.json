@@ -19,7 +19,9 @@
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
     "@types/three": "0.182.0",
+    "motion": "12.43.0",
     "prettier": "3.7.4",
+    "pullcord": "0.1.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "three": "0.182.0",
@@ -27,7 +29,6 @@
     "vite": "7.3.1"
   },
   "devDependencies": {
-    "@designcodeio/threeui": "1.2.0",
     "playwright-core": "1.58.2"
   }
 }

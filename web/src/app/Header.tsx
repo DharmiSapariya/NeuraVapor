@@ -1,3 +1,4 @@
+import { CenterUnderline } from "../fancy/underline-center";
 import { site } from "../data/client";
 import { fmt } from "../Section";
 import type { Telemetry } from "../data/useTelemetry";
@@ -33,20 +34,25 @@ export function Header({
   const { bench, page } = route;
   return (
     <header>
-      <a href="#bench" className="logo">
-        NeuraVapour
+      <a href={site ? "#" : "#bench"} className="logo">
+        NeuraVapor
       </a>
       {connected && (
-        <nav>
-          {["Bench", "Rig", "Runs", "Hall"].map((k, i) => (
+        <nav aria-label="Laboratory">
+          {["Bench", "Rig", "Runs", "Hall", "About"].map((k, i) => (
             <a
               key={k}
+              aria-current={
+                (i === 0 ? bench : page === k.toLowerCase())
+                  ? "page"
+                  : undefined
+              }
               className={
                 (i === 0 ? bench : page === k.toLowerCase()) ? "here" : ""
               }
               href={"#" + k.toLowerCase()}
             >
-              {k}
+              <CenterUnderline>{k}</CenterUnderline>
             </a>
           ))}
         </nav>

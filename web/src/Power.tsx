@@ -6,6 +6,7 @@ export default function Power({ s, rows = [] }) {
     total = p.includes(null) ? null : p.reduce((a, b) => a + b, 0),
     [all, heat] = energy(rows, data);
   const fmt = (n) => (n == null ? "—" : n.toFixed(2));
+  if (total == null) return <p>No measured currents yet.</p>;
   return (
     <>
       <b>Electrical power · {fmt(total)} W</b>

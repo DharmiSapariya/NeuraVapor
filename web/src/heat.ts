@@ -1,11 +1,12 @@
 // Scenario constants are assumptions, in SI units except heat in kW.
+export const rackCount=18, defaultLoad=8;
 export function heat(
   load: number,
   cooling: number,
   ambient: number,
   stopped: boolean,
 ) {
-  const racks = 18,
+  const racks = rackCount,
     cp = 4.18,
     mass = 2000,
     flow = stopped ? 0 : 12;

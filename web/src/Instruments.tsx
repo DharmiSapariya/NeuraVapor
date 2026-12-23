@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { pressure } from "./model.ts";
 import { fmt, range } from "./Section";
-export function Chart({ rows, other = [] }) {
+export function Chart({ rows, other = [], playhead = -1 }) {
   const elapsed = (a, i) =>
     Math.max(0, (Date.parse(a[i]?.time) - Date.parse(a[0]?.time)) / 1000) || 0;
   const max = Math.max(
@@ -14,7 +14,54 @@ export function Chart({ rows, other = [] }) {
         <b>Temperature · °C</b>
         <small>Hot / cold · elapsed seconds</small>
       </div>
-      <svg viewBox="0 0 560 165" fill="none">
+      <svg
+        className="timeChart"
+        viewBox={playhead < 0 ? "0 0 560 165" : "0 0 560 269"}
+        fill="none"
+      >
+        {playhead >= 0 && (
+          <>
+            {" "}
+            {Object.keys(rows[playhead].duty).map((k, j) => (
+              <g key={k}>
+                <text x="0" y={187 + j * 24}>
+                  {k}
+                </text>
+                {rows.map((s, i) => {
+                  const w = (510 * elapsed(rows, i)) / max;
+                  return (
+                    s.duty[k] != null && (
+                      <rect
+                        key={i}
+                        x={36 + w}
+                        width={
+                          i === rows.length - 1
+                            ? 1
+                            : (Math.min(
+                                4,
+                                elapsed(rows, i + 1) - elapsed(rows, i),
+                              ) *
+                                510) /
+                              max
+                        }
+                        y={176 + j * 24}
+                        height="13"
+                        fill="var(--water)"
+                        opacity={s.duty[k]}
+                      />
+                    )
+                  );
+                })}
+              </g>
+            ))}
+            <path
+              d={"M" + (36 + (elapsed(rows, playhead) * 510) / max) + " 0v264"}
+              stroke="var(--ink)"
+              strokeWidth="1.6"
+            />
+          </>
+        )}
+
         {[0, 20, 40, 60].map((t) => (
           <g key={t}>
             <path d={"M36 " + (144 - t * 2) + "h510"} stroke="var(--ground)" />

@@ -1,3 +1,4 @@
+import { acquire, release, onLoss } from "../stage/renderer";
 import { quality } from "../quality";
 import React, { useState, useRef, useEffect } from "react";
 import * as T from "three";
@@ -9,7 +10,7 @@ const assumptions = import.meta.glob("../../../data/recovery.json", {
   eager: true,
   import: "default",
 });
-function Floor({ inset, dark, load, stopped, cooling, reset }) {
+function Floor({ inset, dark, load, stopped, cooling, reset, temperatures }) {
   const ref = useRef<HTMLDivElement>(null),
     [lost, F] = useState(false);
   const update = useRef<any>(null);
@@ -22,7 +23,7 @@ function Floor({ inset, dark, load, stopped, cooling, reset }) {
           .trim();
     let gl: T.WebGLRenderer;
     try {
-      gl = new T.WebGLRenderer({ antialias: true, alpha: true });
+      gl = acquire();
     } catch {
       F(true);
       return;
@@ -35,13 +36,22 @@ function Floor({ inset, dark, load, stopped, cooling, reset }) {
       "aria-label",
       "Two rows of nine racks connected to a distribution cabinet and a three-fan cooler. Bench at front right.",
     );
-    canvas.addEventListener("webglcontextlost", (e) => {
+    onLoss(canvas, (e) => {
       e.preventDefault();
       F(true);
     });
     const scene = new T.Scene(),
       cam = new T.PerspectiveCamera(39, 1, 0.1, 100),
       ctrl = new OrbitControls(cam, canvas);
+    ctrl.touches.ONE = null;
+    canvas.style.touchAction = "pan-y";
+    ctrl.enableZoom = false;
+    canvas.onclick = () => {
+      ctrl.enableZoom = true;
+    };
+    canvas.onpointerleave = () => {
+      ctrl.enableZoom = false;
+    };
     cam.position.set(6, 10, 14);
     ctrl.target.set(0, 0.7, 0);
     ctrl.maxPolarAngle = 1.5;
@@ -111,6 +121,7 @@ function Floor({ inset, dark, load, stopped, cooling, reset }) {
       sp.scale.set(w, (w * 96) / 512, 1);
       sp.position.set(x, y, z);
       scene.add(sp);
+      return sp;
     }
     const geo = new T.BoxGeometry(0.65, 2, 1.1),
       racks = new T.InstancedMesh(geo, new T.MeshBasicMaterial(), 18),
@@ -274,6 +285,12 @@ function Floor({ inset, dark, load, stopped, cooling, reset }) {
       "cold",
       false,
     );
+    const labels = [
+      [-2, 0.64, 2.55],
+      [-1, 2.5, 1.62],
+      [4.65, 1.94, -1.3],
+      [2.25, 0.75, -1.68],
+    ].map(([x, y, z]) => tag("", x, y, z, 2.35));
     const bench = new T.Group();
     assembly(bench, css);
     bench.scale.setScalar(0.06);
@@ -310,7 +327,27 @@ function Floor({ inset, dark, load, stopped, cooling, reset }) {
     });
     resize.observe(el);
     let frame = 0;
-    update.current = (kw, stop, percent) => {
+    update.current = (kw, stop, percent, values) => {
+      labels.forEach((sprite, i) => {
+        sprite.visible = !stop && values[i] != null;
+        if (!sprite.visible) return;
+        const texture = sprite.material.map,
+          ctx = (texture.image as HTMLCanvasElement).getContext("2d");
+        ctx.fillStyle = css("pane");
+        ctx.fillRect(0, 0, 512, 96);
+        ctx.strokeRect(0, 0, 512, 96);
+        ctx.fillStyle = ink;
+        ctx.fillText(
+          ["Supply", "Return", "Inlet", "Outlet"][i] +
+            " " +
+            fmt(values[i]) +
+            " °C",
+          256,
+          65,
+          490,
+        );
+        texture.needsUpdate = true;
+      });
       cancelAnimationFrame(frame);
       let shade = new T.Color(css("ground")).lerp(
         new T.Color(css("hot")),
@@ -350,13 +387,13 @@ function Floor({ inset, dark, load, stopped, cooling, reset }) {
         o.material?.map?.dispose();
         o.material?.dispose();
       });
-      gl.dispose();
+      release(gl);
       canvas.remove();
     };
   }, [dark, lost, reset]);
   useEffect(
-    () => update.current?.(load, stopped, cooling),
-    [load, stopped, cooling, reset, dark, lost],
+    () => update.current?.(load, stopped, cooling, temperatures),
+    [load, stopped, cooling, reset, dark, lost, ...temperatures],
   );
   return lost ? (
     <>
@@ -369,17 +406,23 @@ function Floor({ inset, dark, load, stopped, cooling, reset }) {
     <div ref={ref} className="hallFloor" />
   );
 }
-export default function Hall({ dark, s, label }) {
+export default function Hall({ dark, s, label, off = false }) {
   const inset = useRef<HTMLCanvasElement>(null);
   const [load, L] = useState(8),
     [percent, P] = useState(75),
     [air, A] = useState(22),
-    [stop, S] = useState(false),
+    [stop, S] = useState(off),
     [minute, M] = useState(20),
     [reset, Z] = useState(0);
   const { samples, input, flow } = heat(load, percent, air, stop),
     now = samples[minute];
-  const high = Math.ceil(Math.max(...samples.map((x) => x.temp)) / 10) * 10 + 5;
+  const alternative = heat(load, percent, air, !stop).samples;
+  const high =
+    Math.ceil(
+      Math.max(...[...samples, ...alternative].map((x) => x.temp)) / 10,
+    ) *
+      10 +
+    5;
   const y = (t) => 133 - ((t - 10) / (high - 10)) * 120;
   const run: any = Object.values(assumptions)[0];
   const estimate = recovery(run, input, 0.5);
@@ -392,6 +435,7 @@ export default function Hall({ dark, s, label }) {
             <button onClick={() => Z(reset + 1)}>Reset view</button>
           </div>
           <Floor
+            temperatures={now.points}
             inset={inset}
             load={load}
             cooling={percent}
@@ -408,19 +452,24 @@ export default function Hall({ dark, s, label }) {
             Slats mark rack fronts. Diagonals mark rears. Rack fill shows load
             in ten steps. Drag to orbit.
           </small>
-          <div className="points">
-            {[
-              "Rack supply",
-              "Rack return",
-              "Cooler inlet",
-              "Cooler outlet",
-            ].map((k, i) => (
-              <div key={k}>
-                <small>{k} · Simulated</small>
-                <h2>{fmt(now.points[i])} °C</h2>
+          {!stop && (
+            <details>
+              <summary>Pipe temperatures in text</summary>
+              <div className="points">
+                {[
+                  "Rack supply",
+                  "Rack return",
+                  "Cooler inlet",
+                  "Cooler outlet",
+                ].map((k, i) => (
+                  <div key={k}>
+                    <small>{k}</small>
+                    <h2>{fmt(now.points[i])} °C</h2>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </details>
+          )}
         </section>
         <section className="inset">
           <a href="#rig">
@@ -448,8 +497,8 @@ export default function Hall({ dark, s, label }) {
       </div>
       <div>
         <section>
-          <b>Heat balance · simulated</b>
-          <h1>{input} kW</h1>
+          <b>Simulated heat load</b>
+          <h2>{input} kW</h2>
           <small>18 racks · {flow} kg/s loop flow</small>
           <div className="buttons">
             <button aria-pressed={!stop} onClick={() => S(false)}>
@@ -477,7 +526,12 @@ export default function Hall({ dark, s, label }) {
             </label>
           ))}
           <hr />
-          <b>Loop temperature · {fmt(now.temp)} °C</b>
+          <small>Loop temperature</small>
+          <strong className="big">{fmt(now.temp)} °C</strong>
+          <small>
+            Solid · Pump {stop ? "off" : "on"}　 Dashed · Pump{" "}
+            {stop ? "on" : "off"}
+          </small>
           <svg
             viewBox="0 0 320 164"
             aria-label="Simulated temperature over sixty minutes"
@@ -491,6 +545,15 @@ export default function Hall({ dark, s, label }) {
                 <path d={"M39 " + y(t) + "H311"} stroke="var(--rule)" />
               </g>
             ))}
+            <polyline
+              points={alternative
+                .map((a) => [40 + a.minute * 4.45, y(a.temp)].join(","))
+                .join(" ")}
+              fill="none"
+              stroke="var(--cold)"
+              strokeWidth="2"
+              strokeDasharray="6 4"
+            />
             <polyline
               points={samples
                 .map((a) => [40 + a.minute * 4.45, y(a.temp)].join(","))

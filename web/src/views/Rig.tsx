@@ -1,3 +1,4 @@
+import { acquire, release, onLoss } from "../stage/renderer";
 import { quality } from "../quality";
 import { assembly } from "../assembly";
 import React, { useRef, useEffect, useState } from "react";
@@ -13,6 +14,20 @@ export default function Rig({ id = "", solo, dark, meta }) {
     [layers, L] = useState(["Signal", "Power", "Protection"]),
     [lost, F] = useState(false),
     [reset, Z] = useState(0);
+  const selected = useRef("");
+  useEffect(() => {
+    if (id)
+      document
+        .querySelector<HTMLElement>(".inspect button")
+        ?.focus({ preventScroll: true });
+    else if (selected.current)
+      document
+        .querySelector<HTMLElement>(
+          '.register a[href$="/' + selected.current + '"]',
+        )
+        ?.focus({ preventScroll: true });
+    selected.current = parts[id] ? id : "";
+  }, [id]);
   const part = parts[id] ?? {
     name: "Whole assembly",
     role: "Select a part in the drawing or the register.",
@@ -47,7 +62,7 @@ export default function Rig({ id = "", solo, dark, meta }) {
       cam = new T.OrthographicCamera(-9, 9, 6, -6, 0.1, 150);
     let gl: T.WebGLRenderer;
     try {
-      gl = new T.WebGLRenderer({ antialias: true, alpha: true });
+      gl = acquire();
     } catch {
       F(true);
       return;
@@ -57,11 +72,20 @@ export default function Rig({ id = "", solo, dark, meta }) {
     el.append(canvas);
     canvas.setAttribute("role", "img");
     canvas.setAttribute("aria-label", "Schematic rig. Selected " + part.name);
-    canvas.addEventListener("webglcontextlost", (e) => {
+    onLoss(canvas, (e) => {
       e.preventDefault();
       F(true);
     });
     const controls = new OrbitControls(cam, canvas);
+    controls.touches.ONE = null;
+    canvas.style.touchAction = "pan-y";
+    controls.enableZoom = false;
+    canvas.onclick = () => {
+      controls.enableZoom = true;
+    };
+    canvas.onpointerleave = () => {
+      controls.enableZoom = false;
+    };
     cam.position.set(13, 14, 13);
     controls.target.set(0, 1, 0);
     controls.update();
@@ -70,6 +94,14 @@ export default function Rig({ id = "", solo, dark, meta }) {
         .getPropertyValue("--" + k)
         .trim();
     assembly(scene, css, id, solo, gap, layers);
+    if (id && !solo)
+      scene.traverse((o: any) => {
+        if (o.material && o.userData.key && o.userData.key !== id) {
+          o.material.transparent = true;
+          o.material.opacity = 0.3;
+          o.material.depthWrite = false;
+        }
+      });
     if (solo && scene.children.length) {
       const b = new T.Box3().setFromObject(scene),
         center = b.getCenter(new T.Vector3());
@@ -81,7 +113,45 @@ export default function Rig({ id = "", solo, dark, meta }) {
       );
       controls.update();
     }
-    const draw = () => gl.render(scene, cam);
+    const focus = new T.Box3();
+    for (const item of scene.children)
+      if (item.userData.key === id) focus.expandByObject(item);
+    const target = focus.getCenter(new T.Vector3()),
+      initial = controls.target.clone(),
+      base = cam.position.clone();
+    const leader = document.createElement("span");
+    let transition = 0;
+    const draw = () => {
+      gl.render(scene, cam);
+      if (!focus.isEmpty()) {
+        const pt = target.clone().project(cam);
+        leader.style.left = (pt.x + 1) * 50 + "%";
+        leader.style.top = (1 - pt.y) * 50 + "%";
+      }
+    };
+    if (!focus.isEmpty() && !solo) {
+      leader.className = "leader";
+      leader.textContent = part.name;
+      el.append(leader);
+      const start = performance.now();
+      const shift = target.clone().sub(initial);
+      function animate(now: number) {
+        const f = matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? 1
+          : T.MathUtils.smootherstep(now - start, 0, 600);
+        controls.target.copy(initial).addScaledVector(shift, f);
+        cam.position.copy(base).addScaledVector(shift, f);
+        cam.zoom = 1 + 0.48 * f;
+        cam.updateProjectionMatrix();
+        controls.update();
+        draw();
+        if (f < 1) transition = requestAnimationFrame(animate);
+      }
+      controls.addEventListener("start", () =>
+        cancelAnimationFrame(transition),
+      );
+      transition = requestAnimationFrame(animate);
+    }
     controls.addEventListener("change", draw);
     const resize = new ResizeObserver(() => {
       let w = el.clientWidth,
@@ -116,19 +186,42 @@ export default function Rig({ id = "", solo, dark, meta }) {
       if (hit) select(hit.object.userData.key);
     };
     return () => {
+      cancelAnimationFrame(transition);
+      leader.remove();
       resize.disconnect();
       controls.dispose();
       scene.traverse((o: any) => {
         o.geometry?.dispose();
         o.material?.dispose();
       });
-      gl.dispose();
+      release(gl);
       canvas.remove();
     };
   }, [gap, layers, id, lost, dark, reset, solo]);
   return (
     <>
-      <div className="layout">
+      <div className={"layout atlas " + (id ? "selected" : "")}>
+        <section className="register">
+          {[
+            ["Water", 1, 7],
+            ["Vapour", 8, 10],
+            ["Electronics", 11, 14],
+            ["Power and wiring", 15, 20],
+          ].map(([title, a, b]: any) => (
+            <div key={title}>
+              <b>{title}</b>
+              {ids.slice(a - 1, b).map((k) => (
+                <a
+                  key={k}
+                  className={id === k ? "active" : ""}
+                  href={"#" + (solo ? "parts/" : "rig/") + k}
+                >
+                  {k}　{parts[k].name}
+                </a>
+              ))}
+            </div>
+          ))}
+        </section>
         <section>
           <h2>{solo ? "Part study" : "Rig assembly"}</h2>
           <small>Layout not to scale · drag to orbit, scroll to zoom</small>
@@ -181,8 +274,29 @@ export default function Rig({ id = "", solo, dark, meta }) {
           </div>
           <p>Illustrative paths only. Dashed protections are unverified.</p>
         </section>
-        <section>
-          <h2>Part inspector</h2>
+        <section
+          className="inspect"
+          aria-label="Part inspector"
+          onKeyDown={(e) => {
+            if (e.key !== "Tab") return;
+            const nodes = Array.from(
+              e.currentTarget.querySelectorAll<HTMLElement>(
+                "button,select,summary,a[href]",
+              ),
+            ).filter((n) => n.offsetWidth);
+            if (e.shiftKey && document.activeElement === nodes[0]) {
+              e.preventDefault();
+              nodes.at(-1)?.focus();
+            } else if (!e.shiftKey && document.activeElement === nodes.at(-1)) {
+              e.preventDefault();
+              nodes[0]?.focus();
+            }
+          }}
+        >
+          <div className="line">
+            <h2>Part inspector</h2>
+            <button onClick={() => select("")}>Close</button>
+          </div>
           <select
             aria-label="Part"
             value={id}

@@ -1,4 +1,5 @@
-import { useState, Suspense } from "react";
+import { Story, About } from "../story/Story";
+import { useEffect, useState, Suspense } from "react";
 import { Runs } from "../views/Runs";
 import { Bench } from "../views/Bench";
 import { useTelemetry } from "../data/useTelemetry";
@@ -7,7 +8,7 @@ import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { useRoute } from "./router";
 import { useKeyboard } from "./useKeyboard";
-export function Shell({ Hall, Rig, Rain }) {
+export function Shell({ Hall, Rig }) {
   const route = useRoute(),
     keys = useKeyboard(),
     telemetry = useTelemetry();
@@ -20,7 +21,7 @@ export function Shell({ Hall, Rig, Rain }) {
     setToken,
     msg,
     setMessage,
-    loading,
+
     meta,
     label,
     link,
@@ -35,12 +36,27 @@ export function Shell({ Hall, Rig, Rain }) {
       }
     }),
     [scenario, scenarioSet] = useState("normal");
+  useEffect(() => {
+    if (
+      site &&
+      page === "bench" &&
+      route.query.get("scenario") === "blocked" &&
+      s?.state === "IDLE"
+    ) {
+      scenarioSet("blocked");
+      telemetry.send("simulation", { scenario: "blocked" });
+    }
+  }, [route.route, !!sample]);
+  if (site && !page && (!sample || s.state === "IDLE"))
+    return (
+      <div className={dark ? "dark app" : "app"}>
+        <Story dark={dark} theme={theme} />
+      </div>
+    );
   return (
     <div className={dark ? "dark app" : "app"}>
       <Header {...{ telemetry, route, keys, dark, theme }} />
-      {connected && page === "hall" && (
-        <div className="simBand">Everything on this view is simulated.</div>
-      )}
+
       <dialog ref={help}>
         <h2>Keyboard controls</h2>
         <p>S · Focus Stop</p>
@@ -92,13 +108,7 @@ export function Shell({ Hall, Rig, Rain }) {
         ) : (
           <>
             {!sample ? (
-              <section>
-                {loading &&
-                  !matchMedia("(prefers-reduced-motion: reduce)").matches && (
-                    <Suspense>
-                      <Rain />
-                    </Suspense>
-                  )}
+              <section role="status">
                 Waiting for {meta ? "first reading" : "configuration"}…
               </section>
             ) : (
@@ -111,7 +121,9 @@ export function Shell({ Hall, Rig, Rain }) {
                         ? "Run archive"
                         : page === "hall"
                           ? "Cooling hall"
-                          : "Rig atlas"}
+                          : page === "about"
+                            ? "About NeuraVapor"
+                            : "Rig atlas"}
                   </h1>
                   <span aria-live="polite">
                     {telemetry.source.heading} · {s.state}{" "}
@@ -135,11 +147,26 @@ export function Shell({ Hall, Rig, Rain }) {
                           : "Inspect sensor readings."}
                   </div>
                 )}
-                <Suspense fallback={<section>Loading geometry…</section>}>
-                  {page === "runs" ? (
-                    <Runs api={api} seq={s.run_id} />
+                <Suspense
+                  fallback={<section role="status">Loading geometry…</section>}
+                >
+                  {page === "about" ? (
+                    <About />
+                  ) : page === "runs" ? (
+                    <Runs
+                      key={route.route}
+                      clean={site && route.query.get("sample") === "clean"}
+                      api={api}
+                      seq={s.run_id}
+                    />
                   ) : page === "hall" ? (
-                    <Hall dark={dark} s={s} label={label} />
+                    <Hall
+                      key={route.route}
+                      off={route.query.get("pump") === "off"}
+                      dark={dark}
+                      s={s}
+                      label={label}
+                    />
                   ) : !bench ? (
                     <Rig
                       id={id}
