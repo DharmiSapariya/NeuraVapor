@@ -1,0 +1,144 @@
++zsh:1> cd web
++zsh:1> npm test
+
+> web@1.0.0 test
+> node --test tests/*.mjs
+
+✔ Antoine (20.664167ms)
+✔ state IDLE (1.069375ms)
+✔ state FAULT (0.951541ms)
+✔ fresh false (0.891958ms)
+✔ flow_ok false (0.243ms)
+✔ cold null (0.28425ms)
+✔ seeded pores (6.671833ms)
+✔ expiry (1.312833ms)
+✔ legacy replay (7.397333ms)
+✔ H07 initial condition and thermal balance (10.357833ms)
+✔ H03 no flow (3.135459ms)
+✔ H08 reject simulated and missing yield (0.44ms)
+✔ I09 integrate all four loads and reject missing inputs (18.483167ms)
+✔ S07 S08 full rate and pore clearance (25.607583ms)
+✔ S10 deterministic drops (132.748375ms)
+✔ S13 water mix endpoints (0.452959ms)
+✔ S16 Hall has no command imports (7.079708ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1896.008917
++zsh:1> npm run build
+
+> web@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v7.3.1 building client environment for production...
+transforming...
+✓ 53 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                            0.42 kB │ gzip:   0.30 kB
+dist/assets/atkinson-hyperlegible-next-latin-wght-normal-BcXVPD7q.woff2   34.00 kB
+dist/assets/bricolage-grotesque-latin-wght-normal-SiLHXWCe.woff2          41.52 kB
+dist/assets/index-CKkrqB2b.css                                             6.51 kB │ gzip:   2.35 kB
+dist/assets/CondensationBackground-BRbYFcV-.js                             3.42 kB │ gzip:   1.75 kB
+dist/assets/Cut-BK4416lA.js                                                5.18 kB │ gzip:   2.68 kB
+dist/assets/Rig-CU0kxnJ-.js                                                9.97 kB │ gzip:   4.16 kB
+dist/assets/Hall-CKWNw5DV.js                                              10.50 kB │ gzip:   4.95 kB
+dist/assets/assembly-DScs_Quw.js                                          22.09 kB │ gzip:   5.78 kB
+dist/assets/index-DUIhYuqZ.js                                            223.62 kB │ gzip:  72.15 kB
+dist/assets/LineSegments2-C4QP7EdB.js                                    543.27 kB │ gzip: 139.65 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 6.41s
++zsh:1> cd ..
++zsh:1> make test
+.venv/bin/python -m pip install -r requirements-test.txt
+Collecting jsonschema==4.25.1 (from -r requirements-test.txt (line 1))
+  Using cached jsonschema-4.25.1-py3-none-any.whl.metadata (7.6 kB)
+Collecting attrs>=22.2.0 (from jsonschema==4.25.1->-r requirements-test.txt (line 1))
+  Using cached attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting jsonschema-specifications>=2023.03.6 (from jsonschema==4.25.1->-r requirements-test.txt (line 1))
+  Using cached jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+Collecting referencing>=0.28.4 (from jsonschema==4.25.1->-r requirements-test.txt (line 1))
+  Using cached referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting rpds-py>=0.7.1 (from jsonschema==4.25.1->-r requirements-test.txt (line 1))
+  Using cached rpds_py-2026.9.1-cp312-cp312-macosx_11_0_arm64.whl.metadata (4.1 kB)
+Collecting typing-extensions>=4.4.0 (from referencing>=0.28.4->jsonschema==4.25.1->-r requirements-test.txt (line 1))
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Using cached jsonschema-4.25.1-py3-none-any.whl (90 kB)
+Using cached attrs-26.1.0-py3-none-any.whl (67 kB)
+Using cached jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+Using cached referencing-0.37.0-py3-none-any.whl (26 kB)
+Using cached rpds_py-2026.9.1-cp312-cp312-macosx_11_0_arm64.whl (341 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Installing collected packages: typing-extensions, rpds-py, attrs, referencing, jsonschema-specifications, jsonschema
+Successfully installed attrs-26.1.0 jsonschema-4.25.1 jsonschema-specifications-2025.9.1 referencing-0.37.0 rpds-py-2026.9.1 typing-extensions-4.16.0
+
+[notice] A new release of pip is available: 24.2 -> 26.3.1
+[notice] To update, run: <repo>/.venv/bin/python -m pip install --upgrade pip
+MD_SIMULATE=1 .venv/bin/python -m unittest discover -v
+test_auth (tests.test_api.Contract.test_auth) ... ok
+test_contract (tests.test_api.Contract.test_contract) ... ok
+test_parts (tests.test_api.Contract.test_parts) ... ok
+test_runs (tests.test_api.Contract.test_runs) ... ok
+test_A02_A03_A04_A10 (tests.test_catalogue.Catalogue.test_A02_A03_A04_A10) ... ok
+test_A05_A06 (tests.test_catalogue.Catalogue.test_A05_A06) ... ok
+test_A08_A09 (tests.test_catalogue.Catalogue.test_A08_A09) ... ok
+test_C01 (tests.test_catalogue.Catalogue.test_C01) ... ok
+test_C02_C03 (tests.test_catalogue.Catalogue.test_C02_C03) ... ok
+test_C04_C05_C16_C18 (tests.test_catalogue.Catalogue.test_C04_C05_C16_C18) ... FAULT: over-temperature (65.0 C)
+FAULT: over-temperature (70.0 C)
+ok
+test_C06_C07 (tests.test_catalogue.Catalogue.test_C06_C07) ... FAULT: water level low (199)
+ok
+test_C08_C09_C10_C11 (tests.test_catalogue.Catalogue.test_C08_C09_C10_C11) ... FAULT: no flow detected
+ok
+test_C12_C13_C14_C15 (tests.test_catalogue.Catalogue.test_C12_C13_C14_C15) ... sensor error: invalid temperature
+sensor error: invalid temperature
+sensor error: invalid temperature
+FAULT: sensor read failed
+ok
+test_C17_C19 (tests.test_catalogue.Catalogue.test_C17_C19) ... ok
+test_C20_C21_C22 (tests.test_catalogue.Catalogue.test_C20_C21_C22) ... ok
+test_C23_C24 (tests.test_catalogue.Catalogue.test_C23_C24) ... ok
+test_C25 (tests.test_catalogue.Catalogue.test_C25) ... FAULT: controller error: forced
+ok
+test_C26 (tests.test_catalogue.Catalogue.test_C26) ... ok
+test_failure (tests.test_control.Trips.test_failure) ... sensor error: division by zero
+sensor error: division by zero
+sensor error: division by zero
+FAULT: sensor read failed
+ok
+test_first_error (tests.test_control.Trips.test_first_error) ... sensor error: division by zero
+ok
+test_flow (tests.test_control.Trips.test_flow) ... FAULT: no flow detected
+ok
+test_heat (tests.test_control.Trips.test_heat) ... FAULT: over-temperature (65.0 C)
+ok
+test_idle_heat (tests.test_control.Trips.test_idle_heat) ... FAULT: over-temperature (66.0 C)
+ok
+test_invalid (tests.test_control.Trips.test_invalid) ... sensor error: invalid temperature
+FAULT: over-temperature (85.0 C)
+sensor error: invalid temperature
+sensor error: invalid temperature
+ok
+test_low (tests.test_control.Trips.test_low) ... FAULT: water level low (0)
+ok
+test_scripts_locked (tests.test_control.Trips.test_scripts_locked) ... ok
+test_setpoint (tests.test_control.Trips.test_setpoint) ... ok
+test_watchdog (tests.test_control.Trips.test_watchdog) ... ok
+test_files (tests.test_schema.Schemas.test_files) ... ok
+test_status (tests.test_schema.Schemas.test_status) ... sensor error: simulated failure
+FAULT: over-temperature (68.0 C)
+ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.209s
+
+OK

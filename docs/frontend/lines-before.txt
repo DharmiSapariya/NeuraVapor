@@ -1,0 +1,13 @@
+    3614 total
+     274 web/src/Cut.tsx
+     564 web/src/Hall.tsx
+     403 web/src/Instruments.tsx
+      56 web/src/Power.tsx
+     296 web/src/Rig.tsx
+     439 web/src/Section.tsx
+     216 web/src/assembly.ts
+      57 web/src/heat.ts
+     621 web/src/main.tsx
+     112 web/src/model.ts
+      27 web/src/quality.ts
+     549 web/src/style.css

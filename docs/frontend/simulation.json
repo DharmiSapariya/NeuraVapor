@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "duty": {
+      "fan": 1.0,
+      "heater": 0.6,
+      "peltier": 0.3,
+      "pump": 0.8
+    },
+    "limits": {
+      "flow": 0.2,
+      "hot": 65.0,
+      "water": 200
+    },
+    "pins": {
+      "fan": 19,
+      "flow": 17,
+      "heater": 12,
+      "peltier": 13,
+      "pump": 18
+    },
+    "pwm": 1000,
+    "transitions": [
+      [
+        "IDLE",
+        "Start",
+        "RUNNING"
+      ],
+      [
+        "RUNNING",
+        "Stop",
+        "IDLE"
+      ],
+      [
+        "RUNNING",
+        "Trip",
+        "FAULT"
+      ],
+      [
+        "IDLE",
+        "Overheat",
+        "FAULT"
+      ],
+      [
+        "FAULT",
+        "Clear",
+        "IDLE"
+      ]
+    ]
+  },
+  "idle": {
+    "hot": 25.0,
+    "cold": 22.0,
+    "water": 800,
+    "sound": 101,
+    "flow": 0.0,
+    "time": "2026-12-23T15:22:25",
+    "api_version": 2,
+    "source": "sim",
+    "seq": 1,
+    "sample_age_s": 0.001,
+    "fresh": true,
+    "run_id": null,
+    "calibrated": {
+      "hot": false,
+      "cold": false,
+      "water": false,
+      "sound": false,
+      "flow": false
+    },
+    "collected_ml": null,
+    "state": "IDLE",
+    "fault": "",
+    "target": 55.0,
+    "flow_ok": false,
+    "duty": {
+      "pump": 0.0,
+      "peltier": 0.0,
+      "heater": 0.0,
+      "fan": 0.0
+    },
+    "limits": [
+      30.0,
+      60.0
+    ],
+    "max_hot": 65.0
+  },
+  "running": {
+    "hot": 28.44,
+    "cold": 22.0,
+    "water": 800,
+    "sound": 107,
+    "flow": 2.0,
+    "time": "2026-12-23T15:22:25",
+    "api_version": 2,
+    "source": "sim",
+    "seq": 6,
+    "sample_age_s": 0.001,
+    "fresh": true,
+    "run_id": "sim-20261223-152225-722799",
+    "calibrated": {
+      "hot": false,
+      "cold": false,
+      "water": false,
+      "sound": false,
+      "flow": false
+    },
+    "collected_ml": null,
+    "state": "RUNNING",
+    "fault": "",
+    "target": 55.0,
+    "flow_ok": true,
+    "duty": {
+      "pump": 0.8,
+      "peltier": 0.3,
+      "heater": 0.6,
+      "fan": 1.0
+    },
+    "limits": [
+      30.0,
+      60.0
+    ],
+    "max_hot": 65.0
+  }
+}

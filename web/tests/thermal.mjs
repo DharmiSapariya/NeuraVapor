@@ -84,7 +84,7 @@ test("S13 water mix endpoints", () => {
 });
 test("S16 Hall has no command imports", () => {
   assert.doesNotMatch(
-    readFileSync("src/Hall.tsx", "utf8"),
+    readFileSync("src/views/Hall.tsx", "utf8"),
     /fetch\(|\bsend\(|\/api\/|from [\x27"]\.\/main/,
   );
 });

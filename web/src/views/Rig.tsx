@@ -1,11 +1,11 @@
-import { quality } from "./quality";
-import { assembly } from "./assembly";
+import { quality } from "../quality";
+import { assembly } from "../assembly";
 import React, { useRef, useEffect, useState } from "react";
 import * as T from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import parts from "../../data/parts.json";
-import nets from "../../data/nets.json";
-import { range } from "./Section";
+import parts from "../../../data/parts.json";
+import nets from "../../../data/nets.json";
+import { range } from "../Section";
 const ids = Object.keys(parts);
 export default function Rig({ id = "", solo, dark, meta }) {
   const ref = useRef<HTMLDivElement>(null),

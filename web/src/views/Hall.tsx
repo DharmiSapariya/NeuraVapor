@@ -1,11 +1,11 @@
-import { quality } from "./quality";
+import { quality } from "../quality";
 import React, { useState, useRef, useEffect } from "react";
 import * as T from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { assembly } from "./assembly";
-import { heat, recovery } from "./heat";
-import { range, fmt } from "./Section";
-const assumptions = import.meta.glob("../../data/recovery.json", {
+import { assembly } from "../assembly";
+import { heat, recovery } from "../heat";
+import { range, fmt } from "../Section";
+const assumptions = import.meta.glob("../../../data/recovery.json", {
   eager: true,
   import: "default",
 });
