@@ -1,108 +1,86 @@
 <div align="center">
 
-<a href="#what-drives-the-vapour"><img width="100%" src="assets/dewline.svg" alt="NeuraVapor · Dewline simulator. A cross-section of the membrane distillation bench. Designed and built with love by Dharmi."></a>
+<img src="web/src/mark.svg" alt="" width="48">
 
 # NeuraVapor
 
-**Can heat from a server rack help recover water?**
+**Can heat from a server cooling loop help recover water?**
 
-In the cooling hall, 18 racks release heat into circulating water. On the bench, a small resistor stands in for that heat source. **Dewline** lets you explore both scales, down to a single membrane pore.
+[Watch the 63-second film](docs/frontend/preview/journey.mp4) · [Run locally](#run-locally) · [Try an experiment](#three-experiments) · [Explore the model](#what-drives-the-vapour)
 
-[**Watch the 18-second demo**](docs/simulated.mp4)　·　[Launch](#run-locally)　·　[Tour](#explore-four-views)　·　[Physics](#what-drives-the-vapour)　·　[Experiments](#three-experiments)　·　[Controls](#inside-the-controller)
-
-[![Simulated bench in motion, followed by the 3D rig and cooling hall. Open the full recording.](assets/demo.gif)](docs/simulated.mp4)
-
-<sub>Recorded in the simulator · <a href="https://raw.githubusercontent.com/DharmiSapariya/NeuraVapor/main/docs/simulated.mp4">Full-resolution MP4</a> · <a href="docs/screens/1440Light.png">Still image</a></sub>
+[![NeuraVapor interactive bench and water recovery study](docs/gallery/story-1440.jpg)](docs/frontend/preview/journey.mp4)
 
 </div>
 
-> [!IMPORTANT]
-> This release runs locally with simulated sensors and actuators. Real GPIO is disabled. No water yield has been measured.
+NeuraVapor follows water through two scales of the same problem. In the cooling hall, 18 simulated racks release heat into a water loop. On the bench, a resistor stands in for the heat source. A pump carries warm water to a membrane, where vapour can cross an air gap and condense on a cooler plate.
 
-## What we built
-
-We wanted to answer two questions. How does a warmer feed change the driving force for evaporation? And what should the controller do when cooling or circulation fails?
-
-The first question led to the **membrane drawing and thermal model**. The second led to the **simulated controller, fault scenarios and replay tools**. The bench and hall run separate models. Changing the rack load affects the hall plot. It never changes the bench heater.
-
-| Follow the heat | Follow the water | Follow the evidence |
-|---|---|---|
-| [Compare two cooling scenarios](#1-stop-the-hall-pump) | [Look inside a pore](#what-drives-the-vapour) | [Replay a recorded run](#3-replay-a-run) |
+**What we know so far.** The simulator calculates heat balance and vapour pressure. The physical bench has no verified measurements of water yield, energy per litre or water quality. The animations illustrate the process.
 
 ## Run locally
 
-Use Python 3.12, Node.js 24 or newer, npm and Make. The first setup downloads dependencies. The running interface uses local assets.
+Use Node.js 24 and npm. From the repository root, run
 
-```bash
-git clone https://github.com/DharmiSapariya/NeuraVapor.git
-cd NeuraVapor
-make setup && make build && make sim
+```sh
+cd web
+npm ci
+npm run build:site
+npm exec vite -- preview --host 127.0.0.1 --port 4190 --strictPort
 ```
 
-Open [the bench](http://127.0.0.1:8000/#bench), enter the default simulation token `test`, and select **Start**. Use **Stop** to end the run and **Ctrl+C** in the terminal to shut down the server. On macOS, you can also open [Start Dewline.command](Start%20Dewline.command) from the cloned folder.
+Open [NeuraVapor](http://127.0.0.1:4190/) and choose **Follow one drop**. Scroll to move from the rack loop into a membrane pore. Drag the warm-side slider to change the pressure difference. Pull the lamp to switch themes, or use the header switch on a phone.
 
 <details>
-<summary><strong>First visit? Try the seven-stop guided walk</strong></summary>
+<summary><strong>Run the Python controller with simulated hardware</strong></summary>
 
-On **Bench**, choose **Walk the process**. Use **Next** and **Back** to follow the highlighted parts. The walk works with the controller idle.
+From a fresh terminal at the repository root, use Python 3.12 and Make.
 
-| Stop | What to look for |
-|---|---|
-| 01 · Heat input | The resistor represents heat that a rack would otherwise reject. |
-| 02 · Block and probe | The probe reads the block. The membrane surface can be cooler. |
-| 03 · Warm loop | The arrows show confirmed circulation. The liquid returns to the loop. |
-| 04 · Membrane | The enlarged pore shows where the liquid surface stops. |
-| 05 · Vapour | A pressure difference drives vapour across the gap. |
-| 06 · Condensation | The cold plate and collection trough illustrate where water would collect. |
-| 07 · Energy balance | Heater duty alone cannot establish electrical consumption or yield. |
+```sh
+make setup
+make build
+make sim
+```
+
+Open [the local controller](http://127.0.0.1:8000/#bench) with the default simulation token `test`. The server binds to loopback. Both builds write to `web/dist`, so rebuild with `npm run build:site` from `web` before serving the standalone website again.
 
 </details>
 
-## Explore four views
+## Inside the laboratory
 
-Select a screenshot to enlarge it. The view names open the corresponding screen once the simulator is running.
+Select a screenshot for the full-size view. The links below open the local browser build.
 
-| [01　Bench](http://127.0.0.1:8000/#bench) | [02　Rig](http://127.0.0.1:8000/#rig) |
-|---|---|
-| [![Cut through the heater, water, membrane and cooling stack](docs/screens/cutaway.png)](docs/screens/cutaway.png) | [![Assembly with the Raspberry Pi selected](docs/screens/rig.png)](docs/screens/rig.png) |
-| Choose **3D cutaway**. Move the depth slider to reveal the narrow passages through the membrane. | Orbit the assembly, press **E** to separate parts and select **R11** to inspect the 40-pin header. |
-| **[03　Runs](http://127.0.0.1:8000/#runs)** | **[04　Hall](http://127.0.0.1:8000/#hall)** |
-| [![A recorded run with duty strips and replay controls](docs/screens/runs.png)](docs/screens/runs.png) | [![Two rows of racks and a cooling circuit](docs/screens/hall.png)](docs/screens/hall.png) |
-| Replay a CSV at 1×, 10× or 60×. Compare two runs to see when the heater switched off. | Set each of 18 racks to 8 kW. The hall receives 144 kW. Select **Pump stopped** and follow the temperature curve. |
+| [01 · Bench](http://127.0.0.1:4190/#bench) | [02 · Rig atlas](http://127.0.0.1:4190/#rig/R06) |
+|:--|:--|
+| [![Bench cutaway, controls and temperature readings](docs/gallery/bench-1440.jpg)](docs/gallery/bench-1440.jpg) | [![Flow sensor selected in the rig](docs/gallery/rig-1440.jpg)](docs/gallery/rig-1440.jpg) |
+| Adjust the setpoint and check which interlocks permit heating. | Explode the assembly and trace the flow sensor to its input. |
+| **[03 · Cooling hall](http://127.0.0.1:4190/#hall)** | **[04 · Run archive](http://127.0.0.1:4190/#runs?sample=clean)** |
+| [![Rack cooling circuit and heat balance](docs/gallery/hall-1440.jpg)](docs/gallery/hall-1440.jpg) | [![Sample run with temperature and duty traces](docs/gallery/runs-1440.jpg)](docs/gallery/runs-1440.jpg) |
+| Change rack load, ambient temperature and pump state. | Scrub a saved run, compare two traces or download CSV. |
+| **[05 · Methodology](http://127.0.0.1:4190/#about)** | **[06 · Night view](docs/redesign/lamp-night.jpg)** |
+| [![Working principle and experimental plan](docs/gallery/about-1440.jpg)](docs/gallery/about-1440.jpg) | [![NeuraVapor in dark mode](docs/redesign/lamp-night.jpg)](docs/redesign/lamp-night.jpg) |
+
+### Two views of the same bench
+
+<table>
+<tr><th width="50%">Section depth and tilt</th><th width="50%">Exploded assembly</th></tr>
+<tr><td align="center"><img src="assets/cut.gif" width="390" height="400" alt="Changing the membrane section depth and camera tilt"></td><td align="center"><img src="assets/rig.gif" width="390" height="400" alt="Separating the rig into component groups"></td></tr>
+</table>
 
 <details>
-<summary><strong>Open the mobile and dark-mode gallery</strong></summary>
+<summary><strong>Open the mobile gallery</strong></summary>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screens/1440Dark.png">
-  <img src="docs/screens/1440Light.png" alt="Bench dashboard in your preferred colour scheme">
-</picture>
-
-[Phone · light](docs/screens/390Light.png) · [Phone · dark](docs/screens/390Dark.png) · [Tablet](docs/screens/1024Light.png) · [Hall · phone](docs/screens/hall-mobile.png) · [Stopped pump](docs/screens/stopped.png)
+| Journey | Bench | Inspector |
+|:--|:--|:--|
+| ![Mobile journey](docs/gallery/story-390.jpg) | ![Mobile controls](docs/gallery/bench-390.jpg) | ![Mobile rig inspector](docs/gallery/rig-390.jpg) |
 
 </details>
 
-### Two ways to look inside
+## Three experiments
 
-| Change the cut depth | Separate the assembly |
-|---|---|
-| [![Animated section with adjustable depth and tilt](assets/cut.gif)](docs/screens/cutaway.png) | [![Animated rig separating into component groups](assets/rig.gif)](docs/screens/rig.png) |
-| **Bench → 3D cutaway.** The hatched faces show where the section passes through solid material. The openings in the membrane stay visible as the depth changes. | **Rig → Explode assembly.** Separate the pump, filter, thermal stack and electronics. Reset before comparing their relative positions. |
-
-<details>
-<summary><strong>Jump straight to a component in the running simulator</strong></summary>
-
-| Part | What it does | What to inspect |
-|---|---|---|
-| [R04 · Pump](http://127.0.0.1:8000/#rig/R04) | Moves the feed water | Compare commanded duty with confirmed flow. |
-| [R06 · Flow sensor](http://127.0.0.1:8000/#rig/R06) | Detects circulation | Find the flow input in the pin register. |
-| [R09 · PTFE filter](http://127.0.0.1:8000/#rig/R09) | Separates the warm and cold chambers | Switch to [part study](http://127.0.0.1:8000/#parts/R09) to isolate the filter. |
-| [R10 · Cold stack](http://127.0.0.1:8000/#rig/R10) | Represents the cooled condensing side | Trace the path from the plate to the fins and fan. |
-| [R11 · Raspberry Pi](http://127.0.0.1:8000/#rig/R11) | Represents the controller | Compare the 40-pin header with the [configured pins](controller/config.py). |
-
-The coloured routes illustrate proposed connections. Check the [net list](docs/WIRING.md) and [part register](data/parts.json) for the design references. Dimensions and wiring await physical inspection.
-
-</details>
+| Experiment | What to change | What to watch |
+|:--|:--|:--|
+| [Stop the hall pump](http://127.0.0.1:4190/#hall?pump=off) | Set 8 kW per rack, 75% cooling and 22 °C ambient. | Compare the circulating and stopped curves at 20 minutes. |
+| [Block the bench loop](http://127.0.0.1:4190/#bench?scenario=blocked) | Press **Start** with blocked flow selected. | Watch the flow interlock and fault latch. Restore **Normal** before clearing the fault. |
+| [Replay the clean sample](http://127.0.0.1:4190/#runs?sample=clean) | Select the blocked sample for comparison. | Compare heater duty and flow confirmation against the temperature trace. |
 
 ## What drives the vapour?
 
@@ -134,76 +112,9 @@ The pressure difference grows by about **4.4×**. Values are rounded after calcu
 
 </details>
 
-## Three experiments
-
-### 1. Stop the hall pump
-
-Open [Hall](http://127.0.0.1:8000/#hall). Set **8 kW per rack**, **75% cooling**, **22 °C ambient** and **20 minutes**. Both scenarios start at 30 °C. Before you select **Pump stopped**, predict what will happen to the temperature tags.
-
-<details>
-<summary><strong>Reveal the two runs side by side</strong></summary>
-
-| Circulating | Pump stopped |
-|---|---|
-| [![Hall with circulation enabled at minute 20](docs/screens/circulating.png)](docs/screens/circulating.png) | [![Same hall settings with the pump stopped](docs/screens/pump-off.png)](docs/screens/pump-off.png) |
-| **33.8 °C** bulk temperature | **50.7 °C** bulk temperature |
-| 12 kg/s modelled flow · 133.3 kW rejected | 0 kg/s modelled flow · 0 kW rejected |
-
-The racks still supply **18 × 8 = 144 kW**. With the pump stopped, the model stores that energy in 2,000 kg of water. The four pipe readings disappear because there is no circulating stream to describe.
-
-The time slider evaluates each scenario from the same initial state. Selecting **Pump stopped** at minute 20 shows twenty minutes without circulation. The model does not switch the pump off halfway through an existing trace.
-
-[Check the assumptions](docs/HALL_MODEL.md) · [Inspect the calculation](web/src/heat.ts)
-
-</details>
-
-### 2. Block the bench loop
-
-Start the bench and wait for **Flow** to show **Pass**. Open **Simulation scenarios**, choose **Blocked flow**, then watch the heater and Peltier duty bars.
-
-<details>
-<summary><strong>Reveal the expected response and fault captures</strong></summary>
-
-The next low-flow sample switches both thermal loads off. After the startup grace period, three consecutive low-flow samples latch a fault and shut down all outputs. Restore **Normal**, wait for a valid sample and select **Clear fault**. Starting again requires a separate command.
-
-[![Controller after a simulated flow blockage](docs/screens/blocked.png)](docs/screens/blocked.png)
-
-| Scenario | What to check |
-|---|---|
-| [No cold probe](docs/screens/missing.png) | The cold reading is missing and vapour tracers stop. |
-| [Sensor failure](docs/screens/failure.png) | Heating stops on the first failed read. The third consecutive failure trips the running controller. |
-| [Connection lost](docs/screens/lost.png) | The interface marks the data unavailable. Stop remains visible, but delivery requires a working connection. |
-
-</details>
-
-### 3. Replay a run
-
-1. In **Bench**, start a run. Wait for confirmed flow and a few temperature samples.
-2. Change the setpoint to 35 °C. Watch the heater duty as the hot probe approaches the target.
-3. Stop the run. In **Runs**, select its ID and drag the scrubber across the duty change.
-4. Repeat at 45 °C. Select the other recording in **Compare with**. The dotted trace is the comparison run.
-
-[![Run replay with logged samples and commanded duty](docs/screens/runs.png)](docs/screens/runs.png)
-
-<details>
-<summary><strong>Read the CSV like a lab notebook</strong></summary>
-
-| Field | How to read it |
-|---|---|
-| `time`, `seq` | Timestamp and sample sequence. A collection entry can share a sequence with the last sensor sample. |
-| `hot_C`, `cold_C`, `target` | Compare both probes with the requested hot-side temperature. A blank probe is missing data. |
-| `flow_Lmin`, `flow_ok` | Compare the numerical reading with the controller decision. |
-| `heater_duty`, `peltier_duty`, `pump_duty`, `fan_duty` | Each command is a fraction of full duty. A value of 0.6 means 60%. |
-| `state`, `fault` | Match the transition to the recorded reason. |
-| `collected_ml` | An entered volume. A simulation entry cannot establish physical yield. |
-
-The electrical panel waits for voltage and current readings in [power.json](data/power.json). The hall recovery panel separately requires a verified physical run. [See the measurement contract](docs/API.md).
-
-</details>
-
 ## Inside the controller
 
-The browser requests a command. The Python controller checks the state and applies its interlocks. The next sample updates the drawing and the log.
+The standalone site runs a [TypeScript controller](web/src/data/browser/controller.ts) in the browser. The optional Python build uses the following command and telemetry path.
 
 ```mermaid
 flowchart LR
@@ -261,9 +172,17 @@ Move focus outside input fields before using shortcuts. Use **Pause motion** to 
 
 </details>
 
-## For contributors
+## Verification
 
-Run `make test` after setup and `cd web && npm test` for the model tests. The recorded checks cover [30 Python tests](docs/python-checks.txt) and [17 web tests](docs/web-checks.txt). [Browser checks](docs/TESTING.md) exercise the four views separately.
+The local checks passed **37 frontend tests** and **30 Python tests**. The browser checks cover the controller, fault recovery, replay, export, keyboard navigation, reduced motion and WebGL fallback. See [testing instructions](docs/TESTING.md).
+
+```sh
+make setup test
+cd web
+npm ci
+npm test
+npm run build:site
+```
 
 | I want to… | Start here |
 |---|---|

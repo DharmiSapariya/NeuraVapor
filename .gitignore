@@ -28,3 +28,15 @@ web/dist/
 .DS_Store
 .env.local
 .env.*.local
+/docs/screens/
+/docs/simulated.mp4
+/assets/demo.gif
+/assets/banner.svg
+/assets/dewline.svg
+/docs/web-checks.txt
+/docs/url-scan.txt
+/docs/python-checks.txt
+/docs/redesign/1440x900-4.jpg
+/docs/redesign/experiments-1440.jpg
+/docs/redesign/end-1440.jpg
+/docs/frontend/preview/test-desktop.png
