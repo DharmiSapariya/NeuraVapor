@@ -1,6 +1,0 @@
-nvresults
-| GET /api/status | 200 | {'cold': 22.0, 'duty': {'fan': 1.0, 'heater': 0.6, 'peltier': 0.3, 'pump': 0.8}, 'fault': '', 'flow': 2.0, 'flow_ok': True, 'hot': 25.0, 'limits': [30.0, 60.0], 'max_hot': 65.0, 'sound': 115, 'state': 'RUNNING', 'target': 55.0, 'time': '2026-12-22T15:39:40', 'water': 800} |
-time,state,hot_C,cold_C,flow_Lmin,sound,water,target,heater_duty,peltier_duty
-after
-| GET /api/status | 200 | {'cold': 22.0, 'duty': {'fan': 1.0, 'heater': 0.6, 'peltier': 0.3, 'pump': 0.8}, 'fault': '', 'flow': 2.0, 'flow_ok': True, 'hot': 25.0, 'limits': [30.0, 60.0], 'max_hot': 65.0, 'sound': 115, 'state': 'RUNNING', 'target': 55.0, 'time': '2026-12-22T15:41:07', 'water': 800} |
-time,state,hot_C,cold_C,flow_Lmin,sound,water,target,heater_duty,peltier_duty

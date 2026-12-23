@@ -16,12 +16,8 @@ web/dist/
 !/docs/frontend/preview/
 /docs/frontend/preview/*
 !/docs/frontend/preview/journey.mp4
-!/docs/frontend/preview/test-desktop.png
 /docs/redesign/*
 !/docs/redesign/lamp-night.jpg
-!/docs/redesign/1440x900-4.jpg
-!/docs/redesign/experiments-1440.jpg
-!/docs/redesign/end-1440.jpg
 /docs/brand/header-*.png
 /docs/licenses/dm-sans.txt
 /docs/licenses/threeui.txt
@@ -36,7 +32,7 @@ web/dist/
 /docs/web-checks.txt
 /docs/url-scan.txt
 /docs/python-checks.txt
-/docs/redesign/1440x900-4.jpg
-/docs/redesign/experiments-1440.jpg
-/docs/redesign/end-1440.jpg
-/docs/frontend/preview/test-desktop.png
+/docs/AUDIT.md
+/docs/mutations.txt
+/docs/parity.txt
+.vercel/

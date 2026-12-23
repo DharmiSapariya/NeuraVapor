@@ -1,4 +1,0 @@
-heat FAILED (failures=1)
-low FAILED (failures=1)
-flow FAILED (failures=1)
-failure FAILED (failures=1)
