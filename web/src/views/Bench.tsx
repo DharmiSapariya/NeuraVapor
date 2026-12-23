@@ -97,7 +97,7 @@ export function Bench({
             {!s.fresh
               ? "Start requires fresh data."
               : s.state === "IDLE"
-                ? "Ready to start the simulator."
+                ? telemetry.source.ready
                 : "Start requires the idle state."}
           </small>
           <hr />
@@ -217,7 +217,9 @@ export function Bench({
         <section>
           <h3>Energy and collection</h3>
           <Power s={s} />
-          <h3>{fmt(s.collected_ml)} mL · simulated entry</h3>
+          <h3>
+            {fmt(s.collected_ml)} mL · {telemetry.source.entry}
+          </h3>
           <form
             onSubmit={(e) => {
               e.preventDefault();

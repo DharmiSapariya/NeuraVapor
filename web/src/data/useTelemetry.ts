@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { sourceCopy } from "./source";
 import { fresh } from "../model";
 import { api } from "./server";
 export function useTelemetry() {
@@ -69,7 +70,8 @@ export function useTelemetry() {
   const good = fresh(sample, Math.max(0, now - at)),
     lost = polls.at(-1) === false || now - at > 5500;
   const s = { ...sample, fresh: good && !lost };
-  const label = lost ? "No signal" : !good ? "Stale" : "Simulated";
+  const link = lost ? "lost" : good ? "live" : "stale";
+  const source = sourceCopy(sample?.source, link);
   async function send(p, b = {}) {
     setMessage(p === "stop" ? "Stopping…" : "Sending…");
     try {
@@ -109,8 +111,9 @@ export function useTelemetry() {
   return {
     sample: s,
     raw: sample,
-    link: lost ? "lost" : good ? "live" : "stale",
-    label,
+    link,
+    source,
+    label: source.label,
     meta,
     rows,
     polls,

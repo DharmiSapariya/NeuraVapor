@@ -1,8 +1,10 @@
 import type { Keyboard } from "./useKeyboard";
 export function Footer({
+  source,
   help,
   forget,
 }: {
+  source: string;
   help: Keyboard["help"];
   forget: () => void;
 }) {
@@ -11,7 +13,7 @@ export function Footer({
       <button onClick={() => help.current.showModal()}>
         Keyboard help (?)
       </button>
-      <small>Dewline　 /　 Simulation only · API v2</small>
+      <small>Dewline　 /　 {source} · API v2</small>
       <button onClick={forget}>Forget token</button>
     </footer>
   );

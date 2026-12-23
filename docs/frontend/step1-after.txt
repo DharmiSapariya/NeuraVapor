@@ -1,0 +1,135 @@
++zsh:61> cd web
++zsh:61> npm test
+
+> web@1.0.0 test
+> node --test tests/*.mjs
+
+✔ Antoine (2.077166ms)
+✔ state IDLE (0.465292ms)
+✔ state FAULT (0.36775ms)
+✔ fresh false (0.185375ms)
+✔ flow_ok false (0.252792ms)
+✔ cold null (0.185625ms)
+✔ seeded pores (11.030708ms)
+✔ expiry (0.256792ms)
+✔ legacy replay (3.257375ms)
+✔ Simulated readings retain the original labels (6.117291ms)
+✔ Live readings have no simulation labels (0.484708ms)
+✔ Connection warnings override the source tag (0.212291ms)
+✔ Missing and unexpected sources stay explicit (0.730042ms)
+✔ H07 initial condition and thermal balance (5.314625ms)
+✔ H03 no flow (1.091166ms)
+✔ H08 reject simulated and missing yield (0.423416ms)
+✔ I09 integrate all four loads and reject missing inputs (13.247334ms)
+✔ S07 S08 full rate and pore clearance (10.656042ms)
+✔ S10 deterministic drops (35.382792ms)
+✔ S13 water mix endpoints (0.350625ms)
+✔ S16 Hall has no command imports (2.798917ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 523.488
++zsh:61> npm run build
+
+> web@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v7.3.1 building client environment for production...
+transforming...
+✓ 63 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                            0.42 kB │ gzip:   0.30 kB
+dist/assets/atkinson-hyperlegible-next-latin-wght-normal-BcXVPD7q.woff2   34.00 kB
+dist/assets/bricolage-grotesque-latin-wght-normal-SiLHXWCe.woff2          41.52 kB
+dist/assets/index-CKkrqB2b.css                                             6.51 kB │ gzip:   2.35 kB
+dist/assets/CondensationBackground-B7OC4EFA.js                             3.42 kB │ gzip:   1.75 kB
+dist/assets/Cut-BM2UHcbE.js                                                5.18 kB │ gzip:   2.68 kB
+dist/assets/Rig-CGcA54_0.js                                                9.97 kB │ gzip:   4.16 kB
+dist/assets/Hall-DTDWf3Qm.js                                              10.51 kB │ gzip:   4.95 kB
+dist/assets/assembly-DScs_Quw.js                                          22.09 kB │ gzip:   5.78 kB
+dist/assets/index-Cct8cggl.js                                            225.11 kB │ gzip:  72.80 kB
+dist/assets/LineSegments2-C4QP7EdB.js                                    543.27 kB │ gzip: 139.65 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 3.94s
++zsh:61> cd ..
++zsh:61> make test
+.venv/bin/python -m pip install -r requirements-test.txt
+Requirement already satisfied: jsonschema==4.25.1 in ./.venv/lib/python3.12/site-packages (from -r requirements-test.txt (line 1)) (4.25.1)
+Requirement already satisfied: attrs>=22.2.0 in ./.venv/lib/python3.12/site-packages (from jsonschema==4.25.1->-r requirements-test.txt (line 1)) (26.1.0)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in ./.venv/lib/python3.12/site-packages (from jsonschema==4.25.1->-r requirements-test.txt (line 1)) (2025.9.1)
+Requirement already satisfied: referencing>=0.28.4 in ./.venv/lib/python3.12/site-packages (from jsonschema==4.25.1->-r requirements-test.txt (line 1)) (0.37.0)
+Requirement already satisfied: rpds-py>=0.7.1 in ./.venv/lib/python3.12/site-packages (from jsonschema==4.25.1->-r requirements-test.txt (line 1)) (2026.9.1)
+Requirement already satisfied: typing-extensions>=4.4.0 in ./.venv/lib/python3.12/site-packages (from referencing>=0.28.4->jsonschema==4.25.1->-r requirements-test.txt (line 1)) (4.16.0)
+MD_SIMULATE=1 .venv/bin/python -m unittest discover -v
+test_auth (tests.test_api.Contract.test_auth) ... ok
+test_contract (tests.test_api.Contract.test_contract) ... ok
+test_parts (tests.test_api.Contract.test_parts) ... ok
+test_runs (tests.test_api.Contract.test_runs) ... ok
+test_A02_A03_A04_A10 (tests.test_catalogue.Catalogue.test_A02_A03_A04_A10) ... ok
+test_A05_A06 (tests.test_catalogue.Catalogue.test_A05_A06) ... ok
+test_A08_A09 (tests.test_catalogue.Catalogue.test_A08_A09) ... ok
+test_C01 (tests.test_catalogue.Catalogue.test_C01) ... ok
+test_C02_C03 (tests.test_catalogue.Catalogue.test_C02_C03) ... ok
+test_C04_C05_C16_C18 (tests.test_catalogue.Catalogue.test_C04_C05_C16_C18) ... FAULT: over-temperature (65.0 C)
+FAULT: over-temperature (70.0 C)
+ok
+test_C06_C07 (tests.test_catalogue.Catalogue.test_C06_C07) ... FAULT: water level low (199)
+ok
+test_C08_C09_C10_C11 (tests.test_catalogue.Catalogue.test_C08_C09_C10_C11) ... FAULT: no flow detected
+ok
+test_C12_C13_C14_C15 (tests.test_catalogue.Catalogue.test_C12_C13_C14_C15) ... sensor error: invalid temperature
+sensor error: invalid temperature
+sensor error: invalid temperature
+FAULT: sensor read failed
+ok
+test_C17_C19 (tests.test_catalogue.Catalogue.test_C17_C19) ... ok
+test_C20_C21_C22 (tests.test_catalogue.Catalogue.test_C20_C21_C22) ... ok
+test_C23_C24 (tests.test_catalogue.Catalogue.test_C23_C24) ... ok
+test_C25 (tests.test_catalogue.Catalogue.test_C25) ... FAULT: controller error: forced
+ok
+test_C26 (tests.test_catalogue.Catalogue.test_C26) ... ok
+test_failure (tests.test_control.Trips.test_failure) ... sensor error: division by zero
+sensor error: division by zero
+sensor error: division by zero
+FAULT: sensor read failed
+ok
+test_first_error (tests.test_control.Trips.test_first_error) ... sensor error: division by zero
+ok
+test_flow (tests.test_control.Trips.test_flow) ... FAULT: no flow detected
+ok
+test_heat (tests.test_control.Trips.test_heat) ... FAULT: over-temperature (65.0 C)
+ok
+test_idle_heat (tests.test_control.Trips.test_idle_heat) ... FAULT: over-temperature (66.0 C)
+ok
+test_invalid (tests.test_control.Trips.test_invalid) ... sensor error: invalid temperature
+FAULT: over-temperature (85.0 C)
+sensor error: invalid temperature
+sensor error: invalid temperature
+ok
+test_low (tests.test_control.Trips.test_low) ... FAULT: water level low (0)
+ok
+test_scripts_locked (tests.test_control.Trips.test_scripts_locked) ... ok
+test_setpoint (tests.test_control.Trips.test_setpoint) ... ok
+test_watchdog (tests.test_control.Trips.test_watchdog) ... ok
+test_files (tests.test_schema.Schemas.test_files) ... ok
+test_status (tests.test_schema.Schemas.test_status) ... sensor error: simulated failure
+FAULT: over-temperature (68.0 C)
+ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.250s
+
+OK
+
+Chrome · node tests/split.js after dist --labels-only
+live label, footer and keyboard OK
+unknown label, footer and keyboard OK

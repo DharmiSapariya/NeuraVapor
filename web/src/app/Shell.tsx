@@ -102,7 +102,8 @@ export function Shell({ Hall, Rig, Rain }) {
                           : "Rig atlas"}
                   </h1>
                   <span aria-live="polite">
-                    Simulator · {s.state} {s.run_id ? " / " + s.run_id : ""}
+                    {telemetry.source.heading} · {s.state}{" "}
+                    {s.run_id ? " / " + s.run_id : ""}
                   </span>
                 </div>
                 {lost && (
@@ -140,7 +141,11 @@ export function Shell({ Hall, Rig, Rain }) {
                 </Suspense>
               </>
             )}
-            <Footer help={help} forget={forget} />
+            <Footer
+              source={telemetry.source.footer}
+              help={help}
+              forget={forget}
+            />
           </>
         )}
       </main>
