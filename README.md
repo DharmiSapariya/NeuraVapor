@@ -6,9 +6,9 @@
 
 **Can heat from a server cooling loop help recover water?**
 
-[Watch the 63-second film](docs/frontend/preview/journey.mp4) · [Run locally](#run-locally) · [Try an experiment](#three-experiments) · [Explore the model](#what-drives-the-vapour)
+**[Open the live simulator](https://neuravapor.vercel.app/)** · [Watch the 63-second film](docs/frontend/preview/journey.mp4) · [Run locally](#run-locally) · [Try an experiment](#three-experiments) · [Explore the model](#what-drives-the-vapour)
 
-[![NeuraVapor interactive bench and water recovery study](docs/gallery/story-1440.jpg)](docs/frontend/preview/journey.mp4)
+[![NeuraVapor interactive bench and water recovery study](docs/gallery/story-1440.jpg)](https://neuravapor.vercel.app/)
 
 </div>
 
@@ -52,16 +52,16 @@ For another static host, run `npm --prefix web ci` and `npm --prefix web run bui
 
 ## Inside the laboratory
 
-Select a screenshot for the full-size view. The links below open the local browser build.
+Select a screenshot for the full-size view. Select a view name to open it in the live simulator.
 
-| [01 · Bench](http://127.0.0.1:4190/#bench) | [02 · Rig atlas](http://127.0.0.1:4190/#rig/R06) |
+| [01 · Bench](https://neuravapor.vercel.app/#bench) | [02 · Rig atlas](https://neuravapor.vercel.app/#rig/R06) |
 |:--|:--|
 | [![Bench cutaway, controls and temperature readings](docs/gallery/bench-1440.jpg)](docs/gallery/bench-1440.jpg) | [![Flow sensor selected in the rig](docs/gallery/rig-1440.jpg)](docs/gallery/rig-1440.jpg) |
 | Adjust the setpoint and check which interlocks permit heating. | Explode the assembly and trace the flow sensor to its input. |
-| **[03 · Cooling hall](http://127.0.0.1:4190/#hall)** | **[04 · Run archive](http://127.0.0.1:4190/#runs?sample=clean)** |
+| **[03 · Cooling hall](https://neuravapor.vercel.app/#hall)** | **[04 · Run archive](https://neuravapor.vercel.app/#runs?sample=clean)** |
 | [![Rack cooling circuit and heat balance](docs/gallery/hall-1440.jpg)](docs/gallery/hall-1440.jpg) | [![Sample run with temperature and duty traces](docs/gallery/runs-1440.jpg)](docs/gallery/runs-1440.jpg) |
 | Change rack load, ambient temperature and pump state. | Scrub a saved run, compare two traces or download CSV. |
-| **[05 · Methodology](http://127.0.0.1:4190/#about)** | **[06 · Night view](docs/redesign/lamp-night.jpg)** |
+| **[05 · Methodology](https://neuravapor.vercel.app/#about)** | **[06 · Night view](docs/redesign/lamp-night.jpg)** |
 | [![Working principle and experimental plan](docs/gallery/about-1440.jpg)](docs/gallery/about-1440.jpg) | [![NeuraVapor in dark mode](docs/redesign/lamp-night.jpg)](docs/redesign/lamp-night.jpg) |
 
 ### Two views of the same bench
@@ -84,9 +84,9 @@ Select a screenshot for the full-size view. The links below open the local brows
 
 | Experiment | What to change | What to watch |
 |:--|:--|:--|
-| [Stop the hall pump](http://127.0.0.1:4190/#hall?pump=off) | Set 8 kW per rack, 75% cooling and 22 °C ambient. | Compare the circulating and stopped curves at 20 minutes. |
-| [Block the bench loop](http://127.0.0.1:4190/#bench?scenario=blocked) | Press **Start** with blocked flow selected. | Watch the flow interlock and fault latch. Restore **Normal** before clearing the fault. |
-| [Replay the clean sample](http://127.0.0.1:4190/#runs?sample=clean) | Select the blocked sample for comparison. | Compare heater duty and flow confirmation against the temperature trace. |
+| [Stop the hall pump](https://neuravapor.vercel.app/#hall?pump=off) | Set 8 kW per rack, 75% cooling and 22 °C ambient. | Compare the circulating and stopped curves at 20 minutes. |
+| [Block the bench loop](https://neuravapor.vercel.app/#bench?scenario=blocked) | Press **Start** with blocked flow selected. | Watch the flow interlock and fault latch. Restore **Normal** before clearing the fault. |
+| [Replay the clean sample](https://neuravapor.vercel.app/#runs?sample=clean) | Select the blocked sample for comparison. | Compare heater duty and flow confirmation against the temperature trace. |
 
 ## What drives the vapour?
 
