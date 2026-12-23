@@ -1,0 +1,18 @@
+dist/index.html                                                            0.42 kB │ gzip:   0.30 kB
+dist/assets/atkinson-hyperlegible-next-latin-wght-normal-BcXVPD7q.woff2   34.00 kB
+dist/assets/bricolage-grotesque-latin-wght-normal-SiLHXWCe.woff2          41.52 kB
+dist/assets/index-BBeDeLdK.css                                             6.75 kB │ gzip:   2.41 kB
+dist/assets/CondensationBackground-5fLLm8Az.js                             3.42 kB │ gzip:   1.75 kB
+dist/assets/Cut-DwWzfWh9.js                                                5.18 kB │ gzip:   2.68 kB
+dist/assets/Rig-G9iRjH9p.js                                                9.97 kB │ gzip:   4.16 kB
+dist/assets/Hall-BziBuA1W.js                                              10.51 kB │ gzip:   4.95 kB
+dist/assets/assembly-DScs_Quw.js                                          22.09 kB │ gzip:   5.78 kB
+dist/assets/index-DEQnAkAg.js                                            241.70 kB │ gzip:  76.95 kB
+dist/assets/LineSegments2-C4QP7EdB.js                                    543.27 kB │ gzip: 139.65 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 3.06s
+Site bundle checked: 9 files, browser samples present, no API path, token header or remote asset request
