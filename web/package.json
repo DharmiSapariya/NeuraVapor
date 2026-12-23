@@ -7,7 +7,7 @@
     "test": "node --test tests/*.mjs tests/*.test.ts",
     "build": "tsc --noEmit && vite build",
     "dev": "vite",
-    "build:site": "tsc --noEmit && vite build --mode site && node tests/check-site.mjs"
+    "build:site": "tsc --noEmit && vite build --mode site && node tests/check-site.js"
   },
   "keywords": [],
   "author": "",
